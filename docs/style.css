@@ -25,7 +25,10 @@ body {
 }
 
 main {
-  padding: 1rem;
+  padding: 3rem 1.25rem;
+  max-width: 62ch;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 h1 {
@@ -37,7 +40,7 @@ h1 span {
   color: var(--purple);
 }
 
-p {
+main > p {
   margin: 0.75em auto 0;
   max-width: 42ch;
   text-wrap: balance;
@@ -50,7 +53,7 @@ nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 0 1.5rem;
   margin-top: 1rem;
 }
 
@@ -62,4 +65,25 @@ a {
 
 a:hover, a:focus-visible {
   color: var(--foreground);
+}
+
+section {
+  margin-top: 2rem;
+  border-top: 1px solid var(--surface);
+  padding-top: 2rem;
+  text-align: left;
+}
+
+h2 {
+  margin: 0;
+  color: var(--purple);
+}
+
+h3 {
+  margin: 1.5rem 0 0;
+}
+
+section p {
+  margin: 0.6rem 0 0;
+  line-height: 1.6;
 }

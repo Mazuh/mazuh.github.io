@@ -2,13 +2,13 @@
 
 Build a personal home for Marcell (Mazuh) where visitors can discover his independent software, technical articles and interests beyond engineering.
 
-**Current position** — 02. About me is complete and approved. Marcell will configure email forwarding for `info@mazuh.com`. Next up is 03. My projects, awaiting Marcell’s instruction to begin.
+**Current position** — 03. My projects is complete and approved. Next up is 04. Beyond software, awaiting Marcell’s instruction to begin. Marcell will configure email forwarding for `info@mazuh.com`.
 
 Deliverable checkboxes track finished work. Milestone checkboxes also require acceptance and Marcell's approval. Follow [AGENTS.md](AGENTS.md) for each iteration.
 
 - [x] 01. Hello World
 - [x] 02. About me
-- [ ] 03. My projects
+- [x] 03. My projects
 - [ ] 04. Beyond software
 - [ ] 05. Technical writing
 - [ ] 06. Writing and publishing
@@ -43,10 +43,10 @@ Give visitors a brief, personal introduction in Marcell's own voice.
 
 Make independent software a central reason to visit the site.
 
-- [ ] Explore Marcell's public GitHub repositories.
-- [ ] Discuss the shortlist with Marcell and agree on featured projects.
-- [ ] Present the selection with a plain-language explanation of what each project does and why it helps.
-- [ ] Link to relevant applications, repositories, documentation or demos.
+- [x] Explore Marcell's public GitHub repositories.
+- [x] Discuss the shortlist with Marcell and agree on featured projects.
+- [x] Present the selection with a plain-language explanation of what each project does and why it helps.
+- [x] Link to relevant applications, repositories, documentation or demos.
 
 **Acceptance** — Visitors can find the projects easily, understand which ones might help them without knowing the technology stacks, and follow a working link to try or explore each one.
 
