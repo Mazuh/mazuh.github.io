@@ -6,7 +6,7 @@ description: "Como implementar reduce do zero e usar um acumulador para fazer o 
 
 > O que é esse loop, por que existe, casos de uso, algoritmo interno e como usá-lo para unificar map e filter loops.
 
-Junto das condicionais, as **estruturas de repetição** têm um papel vital na programação. Nosso `reduce` é uma dessas — [também chamada `fold` em algumas linguagens com interfaces levemente diferentes](https://www.quora.com/Is-there-a-difference-between-fold-and-reduce-in-functional-languages). Mistificada, julgam-na difícil, complexa, mas [**é apenas um paradigma diferente** de escrever repetições.]{.mark}
+Junto das condicionais, as **estruturas de repetição** têm um papel vital na programação. Nosso `reduce` é uma dessas — [também chamada `fold` em algumas linguagens com interfaces levemente diferentes](https://www.quora.com/Is-there-a-difference-between-fold-and-reduce-in-functional-languages). Mistificada, julgam-na difícil, complexa, mas **é apenas um paradigma diferente** de escrever repetições.
 
 Essa barreira mental vem de provavelmente terem lhe ensinado que basta aprender “lógica e algoritmos” e que depois tudo em programação seria igual, no máximo mudando as “letras” (sintaxe). Essa “lógica” seria um script com passos ordenados, metáfora de receita de bolo.
 
@@ -14,9 +14,9 @@ Deixe esse dogma de lado antes de continuar a leitura. Será divertido esmiuçar
 
 ## Por que esse “novo loop” existe? {#d575}
 
-[Na programação funcional, as estruturas de repetição [*C-like*](https://en.wikipedia.org/wiki/List_of_C-family_programming_languages)*,* como `for` e `while` são desencorajadas. Em algumas linguagens essas estruturas nem existem, como em Elixir, Haskell e Elm.]{.mark}
+Na programação funcional, as estruturas de repetição [*C-like*](https://en.wikipedia.org/wiki/List_of_C-family_programming_languages)*,* como `for` e `while` são desencorajadas. Em algumas linguagens essas estruturas nem existem, como em Elixir, Haskell e Elm.
 
-Isso porque [esses loops, como `for`, são sintaxes **imperativas**,]{.mark} ou seja, dão **ordens** e ditam uma rotina de procedimentos: “enquanto isso for verdade, **faça** tais passos”. E esse **não é o modo declarativo**, nem funcional de se programar. Digamos que é por isso o `reduce`/`fold` existe, assim como o `map` e `filter`. Vamos entender a importância disso antes de definir o `reduce`.
+Isso porque esses loops, como `for`, são sintaxes **imperativas**, ou seja, dão **ordens** e ditam uma rotina de procedimentos: “enquanto isso for verdade, **faça** tais passos”. E esse **não é o modo declarativo**, nem funcional de se programar. Digamos que é por isso o `reduce`/`fold` existe, assim como o `map` e `filter`. Vamos entender a importância disso antes de definir o `reduce`.
 
 ## Do imperativo ao declarativo {#3fbd}
 
@@ -52,7 +52,7 @@ Esse script faz três coisas:
 
 - Define, do lado de fora do loop, um **acumulador** `evenHourTimes` (tempos de hora par) inicializado como um array vazio;
 - A cada iteração (cada passo da “repetição”) há uma decisão (`if`) de adicionar algo no acumulador ou não, logo tem características de **filtragem**;
-- A cada iteração, há [conversão do item atual de número inteiro para texto, logo tem características de **mapeamento**.]{.mark}
+- A cada iteração, há conversão do item atual de número inteiro para texto, logo tem características de **mapeamento**.
 
 > (Adianto: **um loop com livre acesso ao acumulador** é a primeira pista de ele ser um `reduce`! Em breve explico melhor. 😉)
 
@@ -78,7 +78,7 @@ A [complexidade computacional](https://pt.wikipedia.org/wiki/Grande-O) ainda é 
 
 > O reduce/fold é uma função que recebe um callback, aplica-o a cada elemento de uma coleção, e a saída de cada iteração alimenta a entrada da seguinte.
 
-Na primeira forma declarativa, há quem se incomode por estarem sendo feitos dois loops ao invés de um. Eis o pulo do gato: **`map`** **e** **`filter`, quando juntos em série,** [**podem**]{.mark} **virar um único** **`reduce`**. Segue a reescrita, embora ainda não seja o resultado final:
+Na primeira forma declarativa, há quem se incomode por estarem sendo feitos dois loops ao invés de um. Eis o pulo do gato: **`map`** **e** **`filter`, quando juntos em série,** **podem** **virar um único** **`reduce`**. Segue a reescrita, embora ainda não seja o resultado final:
 
 ``` javascript
 const hours = [1, 2, 3, 4, 5, 6];
@@ -95,8 +95,8 @@ const evenHourTimes = hours.reduce((times, hour) => {
 
 Dissecando: 👀
 
-- O método `reduce` é nossa função de ordem superior, está ligado ao array de números `hours` e [aceita dois argumentos: um ***callback*** (descrevendo cada iteração) e um **valor inicial do acumulador**;]{.mark}
-- [A função anônima de ***callback*** **será executada a cada iteração**]{.mark}, e nela serão injetados repetidamente dois argumentos: o **acumulador** `times` (cujo valor inicial é um array vazio) e o **valor atual** `hour` proveniente do array original;
+- O método `reduce` é nossa função de ordem superior, está ligado ao array de números `hours` e aceita dois argumentos: um ***callback*** (descrevendo cada iteração) e um **valor inicial do acumulador**;
+- A função anônima de ***callback*** **será executada a cada iteração**, e nela serão injetados repetidamente dois argumentos: o **acumulador** `times` (cujo valor inicial é um array vazio) e o **valor atual** `hour` proveniente do array original;
 - É responsabilidade do **callback sempre retornar o acumulador**, pois é assim que internamente cada execução irá se comunicar com a próxima, ou seja, a saída de cada iteração é parte da entrada da iteração seguinte;
 - O que nosso *callback* faz é receber cada `hour`, decidir se a adiciona como texto no `times`, e retornar esse acumulador (passando-o adiante);
 - O resultado final do `reduce` é o último valor de acumulador retornado.

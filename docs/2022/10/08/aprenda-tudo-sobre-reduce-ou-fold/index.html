@@ -38,12 +38,12 @@
 <blockquote>
 <p>O que é esse loop, por que existe, casos de uso, algoritmo interno e como usá-lo para unificar map e filter loops.</p>
 </blockquote>
-<p>Junto das condicionais, as <strong>estruturas de repetição</strong> têm um papel vital na programação. Nosso <code>reduce</code> é uma dessas — <a href="https://www.quora.com/Is-there-a-difference-between-fold-and-reduce-in-functional-languages">também chamada <code>fold</code> em algumas linguagens com interfaces levemente diferentes</a>. Mistificada, julgam-na difícil, complexa, mas <mark><strong>é apenas um paradigma diferente</strong> de escrever repetições.</mark></p>
+<p>Junto das condicionais, as <strong>estruturas de repetição</strong> têm um papel vital na programação. Nosso <code>reduce</code> é uma dessas — <a href="https://www.quora.com/Is-there-a-difference-between-fold-and-reduce-in-functional-languages">também chamada <code>fold</code> em algumas linguagens com interfaces levemente diferentes</a>. Mistificada, julgam-na difícil, complexa, mas <strong>é apenas um paradigma diferente</strong> de escrever repetições.</p>
 <p>Essa barreira mental vem de provavelmente terem lhe ensinado que basta aprender “lógica e algoritmos” e que depois tudo em programação seria igual, no máximo mudando as “letras” (sintaxe). Essa “lógica” seria um script com passos ordenados, metáfora de receita de bolo.</p>
 <p>Deixe esse dogma de lado antes de continuar a leitura. Será divertido esmiuçar o <code>reduce</code>. Usaremos JavaScript nos exemplos. 😉</p>
 <h2 id="d575">Por que esse “novo loop” existe?</h2>
-<p><mark>Na programação funcional, as estruturas de repetição <a href="https://en.wikipedia.org/wiki/List_of_C-family_programming_languages"><em>C-like</em></a><em>,</em> como <code>for</code> e <code>while</code> são desencorajadas. Em algumas linguagens essas estruturas nem existem, como em Elixir, Haskell e Elm.</mark></p>
-<p>Isso porque <mark>esses loops, como <code>for</code>, são sintaxes <strong>imperativas</strong>,</mark> ou seja, dão <strong>ordens</strong> e ditam uma rotina de procedimentos: “enquanto isso for verdade, <strong>faça</strong> tais passos”. E esse <strong>não é o modo declarativo</strong>, nem funcional de se programar. Digamos que é por isso o <code>reduce</code>/<code>fold</code> existe, assim como o <code>map</code> e <code>filter</code>. Vamos entender a importância disso antes de definir o <code>reduce</code>.</p>
+<p>Na programação funcional, as estruturas de repetição <a href="https://en.wikipedia.org/wiki/List_of_C-family_programming_languages"><em>C-like</em></a><em>,</em> como <code>for</code> e <code>while</code> são desencorajadas. Em algumas linguagens essas estruturas nem existem, como em Elixir, Haskell e Elm.</p>
+<p>Isso porque esses loops, como <code>for</code>, são sintaxes <strong>imperativas</strong>, ou seja, dão <strong>ordens</strong> e ditam uma rotina de procedimentos: “enquanto isso for verdade, <strong>faça</strong> tais passos”. E esse <strong>não é o modo declarativo</strong>, nem funcional de se programar. Digamos que é por isso o <code>reduce</code>/<code>fold</code> existe, assim como o <code>map</code> e <code>filter</code>. Vamos entender a importância disso antes de definir o <code>reduce</code>.</p>
 <h2 id="3fbd">Do imperativo ao declarativo</h2>
 <p>Como motivador de discussões, iniciaremos uma atividade simples: converter um array de horas numéricas em um array de horários pares no formato textual “HH:MM”.</p>
 <p>Dado exemplo de entrada:</p>
@@ -70,7 +70,7 @@ for (const hour of hours) {
 <ul>
 <li>Define, do lado de fora do loop, um <strong>acumulador</strong> <code>evenHourTimes</code> (tempos de hora par) inicializado como um array vazio;</li>
 <li>A cada iteração (cada passo da “repetição”) há uma decisão (<code>if</code>) de adicionar algo no acumulador ou não, logo tem características de <strong>filtragem</strong>;</li>
-<li>A cada iteração, há <mark>conversão do item atual de número inteiro para texto, logo tem características de <strong>mapeamento</strong>.</mark></li>
+<li>A cada iteração, há conversão do item atual de número inteiro para texto, logo tem características de <strong>mapeamento</strong>.</li>
 </ul>
 <blockquote>
 <p>(Adianto: <strong>um loop com livre acesso ao acumulador</strong> é a primeira pista de ele ser um <code>reduce</code>! Em breve explico melhor. 😉)</p>
@@ -89,7 +89,7 @@ const evenHourTimes = hours
 <blockquote>
 <p>O reduce/fold é uma função que recebe um callback, aplica-o a cada elemento de uma coleção, e a saída de cada iteração alimenta a entrada da seguinte.</p>
 </blockquote>
-<p>Na primeira forma declarativa, há quem se incomode por estarem sendo feitos dois loops ao invés de um. Eis o pulo do gato: <strong><code>map</code></strong> <strong>e</strong> <strong><code>filter</code>, quando juntos em série,</strong> <mark><strong>podem</strong></mark> <strong>virar um único</strong> <strong><code>reduce</code></strong>. Segue a reescrita, embora ainda não seja o resultado final:</p>
+<p>Na primeira forma declarativa, há quem se incomode por estarem sendo feitos dois loops ao invés de um. Eis o pulo do gato: <strong><code>map</code></strong> <strong>e</strong> <strong><code>filter</code>, quando juntos em série,</strong> <strong>podem</strong> <strong>virar um único</strong> <strong><code>reduce</code></strong>. Segue a reescrita, embora ainda não seja o resultado final:</p>
 <pre class="javascript"><code>const hours = [1, 2, 3, 4, 5, 6];
 
 const evenHourTimes = hours.reduce((times, hour) =&gt; {
@@ -103,8 +103,8 @@ const evenHourTimes = hours.reduce((times, hour) =&gt; {
 </blockquote>
 <p>Dissecando: 👀</p>
 <ul>
-<li>O método <code>reduce</code> é nossa função de ordem superior, está ligado ao array de números <code>hours</code> e <mark>aceita dois argumentos: um <strong><em>callback</em></strong> (descrevendo cada iteração) e um <strong>valor inicial do acumulador</strong>;</mark></li>
-<li><mark>A função anônima de <strong><em>callback</em></strong> <strong>será executada a cada iteração</strong></mark>, e nela serão injetados repetidamente dois argumentos: o <strong>acumulador</strong> <code>times</code> (cujo valor inicial é um array vazio) e o <strong>valor atual</strong> <code>hour</code> proveniente do array original;</li>
+<li>O método <code>reduce</code> é nossa função de ordem superior, está ligado ao array de números <code>hours</code> e aceita dois argumentos: um <strong><em>callback</em></strong> (descrevendo cada iteração) e um <strong>valor inicial do acumulador</strong>;</li>
+<li>A função anônima de <strong><em>callback</em></strong> <strong>será executada a cada iteração</strong>, e nela serão injetados repetidamente dois argumentos: o <strong>acumulador</strong> <code>times</code> (cujo valor inicial é um array vazio) e o <strong>valor atual</strong> <code>hour</code> proveniente do array original;</li>
 <li>É responsabilidade do <strong>callback sempre retornar o acumulador</strong>, pois é assim que internamente cada execução irá se comunicar com a próxima, ou seja, a saída de cada iteração é parte da entrada da iteração seguinte;</li>
 <li>O que nosso <em>callback</em> faz é receber cada <code>hour</code>, decidir se a adiciona como texto no <code>times</code>, e retornar esse acumulador (passando-o adiante);</li>
 <li>O resultado final do <code>reduce</code> é o último valor de acumulador retornado.</li>

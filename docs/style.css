@@ -242,11 +242,6 @@ article header {
   padding-bottom: 1rem;
 }
 
-article mark {
-  background: var(--surface);
-  color: var(--yellow);
-}
-
 article h2 {
   margin-top: 2em;
 }
