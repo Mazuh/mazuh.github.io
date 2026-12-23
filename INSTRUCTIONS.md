@@ -6,17 +6,17 @@ The HTML and CSS live in `docs/`.
 
 On macOS, you need Make (included in the Xcode Command Line Tools) and Python 3.7 or newer.
 
-Run `make serve` from the repository root and open <http://127.0.0.1:8000> on your Mac.
+Run `make serve` from the repository root and open <http://127.0.0.1:8000> in a browser on the same computer.
 
-## iPad preview
+## Preview from another device
 
-1. Connect the Mac and iPad to the same trusted Wi-Fi network.
-2. Run `make ipad` on the Mac. To prevent idle sleep during the preview, run `caffeinate -i make ipad` instead.
-3. Open the printed Bonjour URL in Safari on the iPad. If it fails, try the Network URL.
+1. Connect both devices to the same trusted local network.
+2. Run `make lan` from the repository root. On macOS, `caffeinate -i make lan` keeps the computer awake during the preview.
+3. Open the printed Network URL in a browser on the other device. You can also use the Bonjour URL if the device supports it.
 
-Use this mode only on trusted networks. It listens on all IPv4 interfaces, so anyone who can reach the Mac on port 8000 can read the site without a password.
+Use this mode only on trusted networks. It listens on all IPv4 interfaces, so anyone who can reach the server on port 8000 can read the site without a password.
 
-If neither address works, check that the Mac is awake, the firewall allows incoming connections to Python, and the Wi-Fi network allows devices to communicate. Guest networks often isolate devices.
+If neither address works, check that the computer running the server is awake, the firewall allows incoming connections to Python, and the network allows devices to communicate. Guest networks often isolate devices.
 
 Both commands use port 8000, so stop one preview before starting the other. For either preview, save your changes and reload the page. Press Ctrl+C in Terminal to stop the server.
 
@@ -52,10 +52,10 @@ Run `git diff --cached` to see the lines you staged.
 
 ```sh
 make build
-make ipad
+make lan
 ```
 
-Open `/articles/` at the printed address in Safari. Follow the newest link to `/2026/12/23/checking-a-diff/`, check the date and language, then try the archive and home links. The homepage selection stays as written in `docs/index.html`.
+Open `/articles/` at the printed address in your browser. Follow the newest link to `/2026/12/23/checking-a-diff/`, check the date and language, then try the archive and home links. The homepage selection stays as written in `docs/index.html`.
 
 Both preview commands serve the existing files in `docs/`. After editing Markdown or a template in `templates/`, run `make build` in another terminal and reload. Stop the preview with Ctrl+C.
 

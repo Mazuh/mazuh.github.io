@@ -1,9 +1,9 @@
-.PHONY: serve ipad build check
+.PHONY: serve lan build check
 
 serve:
 	@python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
-ipad:
+lan:
 	@host=$$(scutil --get LocalHostName); \
 	wifi=$$(networksetup -listallhardwareports | awk '/Hardware Port: Wi-Fi/ { getline; print $$2 }'); \
 	ip=$$(ipconfig getifaddr "$$wifi" 2>/dev/null); \

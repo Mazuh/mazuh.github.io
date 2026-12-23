@@ -2,7 +2,7 @@
 
 Build a personal home for Marcell (Mazuh) where visitors can discover his independent software, technical articles and interests beyond engineering.
 
-**Current position** — Marcell approved the implementation of step 10. Verify the first GitHub Actions run after pushing. Marcell will check iPad Safari and VoiceOver for step 09 later. Marcell will configure email forwarding for `info@mazuh.com`.
+**Current position** — Marcell approved the implementation of step 10. Verify the first GitHub Actions run after pushing. Marcell will test on a mobile browser with a screen reader for step 09 later. Marcell will configure email forwarding for `info@mazuh.com`.
 
 Deliverable checkboxes track finished work. Milestone checkboxes also require acceptance and Marcell's approval. Follow [AGENTS.md](AGENTS.md) for each iteration.
 
@@ -25,10 +25,10 @@ Establish a working static site and a reliable preview loop.
 - [x] Apply a responsive Dracula-inspired dark theme in `docs/style.css`.
 - [x] Declare the dark color scheme in HTML before loading the stylesheet.
 - [x] Provide a local server with `make serve`.
-- [x] Support iPad Safari preview with `make ipad` and Bonjour or Wi-Fi addresses.
+- [x] Support preview from another device with `make lan` and a network or Bonjour address.
 - [x] Document prerequisites, preview commands and troubleshooting in [INSTRUCTIONS.md](INSTRUCTIONS.md).
 
-**Acceptance** — Marcell can follow [INSTRUCTIONS.md](INSTRUCTIONS.md), see the dark Hello World page on his Mac and iPad, and reload after saving edits.
+**Acceptance** — Marcell can follow [INSTRUCTIONS.md](INSTRUCTIONS.md), see the dark Hello World page locally and on another device, and reload after saving edits.
 
 ## 02. About me
 
@@ -82,10 +82,10 @@ Let Marcell publish a technical article from one Markdown source through a simpl
 - [x] Use `YYYY-MM-DD-article-name.md` for chronological sorting and the publication date. Keep only the title and language in the Markdown header and use a reusable HTML template.
 - [x] Convert Markdown with Pandoc and generate the archive automatically using Make and standard Unix tools.
 - [x] Keep homepage features manually curated.
-- [x] Provide simple build and preview commands compatible with `make ipad`.
+- [x] Provide simple build and preview commands compatible with `make lan`.
 - [x] Document a complete worked example in [INSTRUCTIONS.md](INSTRUCTIONS.md), from writing and previewing to publishing with Git.
 
-**Acceptance** — Following the example, Marcell can create one Markdown file, preview the article and updated archive on his iPad, and publish through Git without editing generated HTML or changing the featured selection.
+**Acceptance** — Following the example, Marcell can create one Markdown file, preview the article and updated archive on another device, and publish through Git without editing generated HTML or changing the featured selection.
 
 ## 07. Visual identity and refinement
 
@@ -120,7 +120,7 @@ Review the complete visitor and author experience. Use independent specialist re
 
 - [ ] Check semantic HTML, screen reader navigation and image alternatives.
 - [x] Verify keyboard navigation, visible focus and color contrast.
-- [ ] Test responsive layouts and browser compatibility, including iPad Safari.
+- [ ] Test responsive layouts and browser compatibility, including a mobile browser.
 - [x] Check for broken links, performance issues and unnecessary complexity.
 - [x] Keep the README to the site title and description. Place the copyright notice in the site footer.
 - [x] Follow the developer and publishing documentation and correct gaps.
@@ -128,7 +128,7 @@ Review the complete visitor and author experience. Use independent specialist re
 
 Chromium and macOS WebKit passed layout checks on all seven pages at 320, 390, 768, 1024 and 1440 pixels. All 19 code examples wrap within their containers. Chromium keyboard and accessibility tree checks covered every link. The example in [INSTRUCTIONS.md](INSTRUCTIONS.md) passed in a temporary copy with Pandoc 3.9.
 
-All local references resolved. Automated external checks were inconclusive for LinkedIn, Quora and two Portuguese Stack Overflow links. On iPad Safari, check the archive list, article navigation, code wrapping and linked images with VoiceOver.
+All local references resolved. Automated external checks were inconclusive for LinkedIn, Quora and two Portuguese Stack Overflow links. In a mobile browser, check the archive list, article navigation, code wrapping and linked images with a screen reader.
 
 **Acceptance** — Visitors can navigate by keyboard, find projects and read articles across supported browsers and screen sizes. Marcell can resume previewing and publishing from the documentation and has reviewed any remaining limitations.
 

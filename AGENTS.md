@@ -21,7 +21,7 @@ Marcell (Mazuh) is a software engineer who builds independent software and occas
 - Avoid generic portfolio layouts, excessive cards, gradients, unnecessary animation, decorative clutter and oversized marketing sections.
 - Serve static files from `docs/` compatible with GitHub Pages. Use semantic HTML, vanilla CSS and native browser features. JavaScript requires explicit justification and Marcell's approval. No frontend frameworks, npm, Node.js or external runtime dependencies.
 - Use Markdown and Pandoc for technical articles. Automate with Make and standard Unix utilities, using the Python standard library when appropriate. Keep the workflow small and easy to resume after years away. Avoid a general-purpose site generator and recurring infrastructure costs.
-- Preserve the MacBook workflow, including remote work from the iPad. Keep `make serve` for local preview and `make ipad` for Safari on trusted Wi-Fi. Keep preview and publishing instructions in [INSTRUCTIONS.md](INSTRUCTIONS.md).
+- Keep `make serve` for local preview and `make lan` for preview from any device on a trusted network. Keep preview and publishing instructions in [INSTRUCTIONS.md](INSTRUCTIONS.md).
 - Leave WordPress export, migration and cancellation, domain management, DNS, email forwarding, GitHub Pages deployment configuration and external infrastructure to Marcell. Never import WordPress content automatically.
 
 ## Roles and iteration
@@ -30,17 +30,19 @@ Marcell owns product direction, personal content, creative decisions and final a
 
 Use specialized subagents for substantial independent exploration, research, design, editorial work, implementation, review or testing when useful. Request concise, actionable findings. Keep trivial work local and never assign concurrent edits to the same files.
 
+Marcell often works from an iPad connected to his Mac, but he may review the site on any device.
+
 Marcell often dictates requests. When a phrase has more than one plausible meaning that would change the work, ask a short question or offer a clarification form.
 
 1. Read this file and [ROADMAP.md](ROADMAP.md). Inspect the implementation and working tree. Preserve unrelated changes and never overwrite Marcell's work.
 2. Identify the current milestone and open tasks. Reconcile them with Marcell's request and preferences. Work on one milestone at a time.
 3. Make the smallest cohesive change. Verify affected behavior and layouts, including the preview workflow where relevant.
-4. Update the roadmap, explain what changed and what to review, and report any verification gaps. Allow repeated iPad feedback and adjustments. Wait for Marcell's approval before advancing.
+4. Update the roadmap, explain what changed and what to review, and report any verification gaps. Allow repeated rounds of feedback and adjustments. Wait for Marcell's approval before advancing.
 
 At the end of every task:
 
 - Consider whether a simple check in `make check` would prevent a recurring mistake. Keep CI boring. Add a check only when its value justifies maintaining it.
-- Make sure the iPad preview is running on trusted Wi-Fi. Reuse the existing server or start `make ipad`, verify the current network URL and include a clickable preview link in the final reply. Leave the server running. Finish the task without waiting for Marcell to test it.
+- Make sure the network preview is running on a trusted network. Reuse the existing server or start `make lan`, verify the current network URL and include a clickable preview link in the final reply. Leave the server running. Finish the task without waiting for Marcell to test it.
 
 ## Progress and Git
 
