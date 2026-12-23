@@ -21,7 +21,7 @@ Marcell (Mazuh) is a software engineer who builds independent software and occas
 - Avoid generic portfolio layouts, excessive cards, gradients, unnecessary animation, decorative clutter and oversized marketing sections.
 - Serve static files from `docs/` compatible with GitHub Pages. Use semantic HTML, vanilla CSS and native browser features. JavaScript requires explicit justification and Marcell's approval. No frontend frameworks, npm, Node.js or external runtime dependencies.
 - Use Markdown and Pandoc for technical articles. Automate with Make and standard Unix utilities, using the Python standard library when appropriate. Keep the workflow small and easy to resume after years away. Avoid a general-purpose site generator and recurring infrastructure costs.
-- Preserve the MacBook workflow, including remote work from the iPad. Keep `make serve` for local preview and `make ipad` for Safari on trusted Wi-Fi. Keep preview and publishing instructions in [README.md](README.md).
+- Preserve the MacBook workflow, including remote work from the iPad. Keep `make serve` for local preview and `make ipad` for Safari on trusted Wi-Fi. Keep preview and publishing instructions in [INSTRUCTIONS.md](INSTRUCTIONS.md).
 - Leave WordPress export, migration and cancellation, domain management, DNS, email forwarding, GitHub Pages deployment configuration and external infrastructure to Marcell. Never import WordPress content automatically.
 
 ## Roles and iteration
@@ -48,6 +48,6 @@ At the end of every task:
 - Read the absolute repository root with `git rev-parse --show-toplevel`. Use that literal path in separate `git -C <root> add -- <paths>` and `git -C <root> commit -m "<message>"` commands to match this checkout’s local rules in `.codex/rules/git.rules`. Stage explicit paths, check the staged diff before committing and keep approvals project-local.
 - Require explicit authorization for destructive operations and system changes.
 - Treat `ROADMAP.md` as the source of truth for progress. Check finished deliverables as agreed tasks are completed. Keep unfinished work unchecked. Record relevant decisions and update the current milestone. Check a milestone only after all acceptance criteria are met and Marcell approves.
-- Keep enduring conventions here, human instructions in the README and completed changes in Git history. At milestone close, ensure a fresh conversation can continue from the repository alone. Omit temporary discussions and rejected drafts.
+- Keep enduring conventions here, human instructions in INSTRUCTIONS.md and completed changes in Git history. At milestone close, ensure a fresh conversation can continue from the repository alone. Omit temporary discussions and rejected drafts.
 - Once approved, commit without asking again. Prefer one cohesive commit per approved milestone, splitting when useful. Always include corresponding roadmap updates in the same commit as the work. Verify the diff and checklist agree.
 - Use concise English Conventional Commits such as `feat: showcase selected projects`. Never push without an explicit request.

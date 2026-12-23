@@ -26,9 +26,9 @@ Establish a working static site and a reliable preview loop.
 - [x] Declare the dark color scheme in HTML before loading the stylesheet.
 - [x] Provide a local server with `make serve`.
 - [x] Support iPad Safari preview with `make ipad` and Bonjour or Wi-Fi addresses.
-- [x] Document prerequisites, preview commands and troubleshooting in the README.
+- [x] Document prerequisites, preview commands and troubleshooting in [INSTRUCTIONS.md](INSTRUCTIONS.md).
 
-**Acceptance** — Marcell can follow the README, see the dark Hello World page on his Mac and iPad, and reload after saving edits.
+**Acceptance** — Marcell can follow [INSTRUCTIONS.md](INSTRUCTIONS.md), see the dark Hello World page on his Mac and iPad, and reload after saving edits.
 
 ## 02. About me
 
@@ -83,7 +83,7 @@ Let Marcell publish a technical article from one Markdown source through a simpl
 - [x] Convert Markdown with Pandoc and generate the archive automatically using Make and standard Unix tools.
 - [x] Keep homepage features manually curated.
 - [x] Provide simple build and preview commands compatible with `make ipad`.
-- [x] Document a complete worked example in the README, from writing and previewing to publishing with Git.
+- [x] Document a complete worked example in [INSTRUCTIONS.md](INSTRUCTIONS.md), from writing and previewing to publishing with Git.
 
 **Acceptance** — Following the example, Marcell can create one Markdown file, preview the article and updated archive on his iPad, and publish through Git without editing generated HTML or changing the featured selection.
 
@@ -122,10 +122,11 @@ Review the complete visitor and author experience. Use independent specialist re
 - [x] Verify keyboard navigation, visible focus and color contrast.
 - [ ] Test responsive layouts and browser compatibility, including iPad Safari.
 - [x] Check for broken links, performance issues and unnecessary complexity.
+- [x] Keep the README to the site title and description. Place the copyright notice in the site footer.
 - [x] Follow the developer and publishing documentation and correct gaps.
 - [x] Fix issues, retest affected flows and document remaining limitations.
 
-Chromium and macOS WebKit passed layout checks on all seven pages at 320, 390, 768, 1024 and 1440 pixels. All 19 code examples wrap within their containers. Chromium keyboard and accessibility tree checks covered every link. The README example passed in a temporary copy with Pandoc 3.9.
+Chromium and macOS WebKit passed layout checks on all seven pages at 320, 390, 768, 1024 and 1440 pixels. All 19 code examples wrap within their containers. Chromium keyboard and accessibility tree checks covered every link. The example in [INSTRUCTIONS.md](INSTRUCTIONS.md) passed in a temporary copy with Pandoc 3.9.
 
 All local references resolved. Automated external checks were inconclusive for LinkedIn, Quora and two Portuguese Stack Overflow links. On iPad Safari, check the archive list, article navigation, code wrapping and linked images with VoiceOver.
 
@@ -140,7 +141,7 @@ Give Marcell one command to catch regressions across the whole site before publi
 - [x] Check basic HTML structure, duplicate IDs, page titles, language attributes and image alternatives. Allow empty alternatives for decorative images.
 - [x] Check descriptions, canonical URLs, Open Graph metadata, article dates and icons.
 - [x] Run the same command in one GitHub Actions workflow on pushes and pull requests. Account for the build’s use of macOS `sips` and use a consistent Pandoc version.
-- [x] Document the command in the README and verify that failures identify the affected file and the problem.
+- [x] Document the command in [INSTRUCTIONS.md](INSTRUCTIONS.md) and verify that failures identify the affected file and the problem.
 
 Local verification used the same Pandoc 3.9 archive as CI. Confirm the first GitHub Actions run after pushing.
 

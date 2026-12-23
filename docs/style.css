@@ -20,10 +20,17 @@ body {
 
 main {
   margin: auto;
-  padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 3rem) 6rem;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 3rem) 3rem;
   box-sizing: border-box;
   max-width: 57rem;
   overflow-wrap: anywhere;
+}
+
+body > footer {
+  padding: 0 1rem 2rem;
+  color: #a5a6bf;
+  font: 0.85rem/1.6 var(--mono);
+  text-align: center;
 }
 
 h1, h2, h3, strong {

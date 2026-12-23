@@ -75,7 +75,7 @@ def render(markdown, folder):
 
 def render_pages():
     if not shutil.which("pandoc"):
-        raise SystemExit("Install Pandoc first (see README.md).")
+        raise SystemExit("Install Pandoc first (see INSTRUCTIONS.md).")
     article = Path("templates/article.html").read_text(encoding="utf-8")
     archive = Path("templates/archive.html").read_text(encoding="utf-8")
     pages = {}
