@@ -22,6 +22,7 @@ Establish a working static site and a reliable preview loop.
 
 - [x] Serve the Hello World page from `docs/index.html`.
 - [x] Apply a responsive Dracula-inspired dark theme in `docs/style.css`.
+- [x] Declare the dark color scheme in HTML before loading the stylesheet.
 - [x] Provide a local server with `make serve`.
 - [x] Support iPad Safari preview with `make ipad` and Bonjour or Wi-Fi addresses.
 - [x] Document prerequisites, preview commands and troubleshooting in the README.
