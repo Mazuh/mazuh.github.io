@@ -1,0 +1,121 @@
+# mazuh.com roadmap
+
+Build a personal home for Marcell (Mazuh) where visitors can discover his independent software, technical articles and interests beyond engineering.
+
+**Current position** — 01 is complete and approved. **Next up is 02. About me**, awaiting Marcell's instruction to begin.
+
+Deliverable checkboxes track finished work. Milestone checkboxes also require acceptance and Marcell's approval. Follow [AGENTS.md](AGENTS.md) for each iteration.
+
+- [x] 01. Hello World
+- [ ] 02. About me
+- [ ] 03. My projects
+- [ ] 04. Beyond software
+- [ ] 05. Technical writing
+- [ ] 06. Writing and publishing
+- [ ] 07. Visual identity and refinement
+- [ ] 08. Sharing and discoverability
+- [ ] 09. Accessibility and final polish
+
+## 01. Hello World
+
+Establish a working static site and a reliable preview loop.
+
+- [x] Serve the Hello World page from `docs/index.html`.
+- [x] Apply a responsive Dracula-inspired dark theme in `docs/style.css`.
+- [x] Provide a local server with `make serve`.
+- [x] Support iPad Safari preview with `make ipad` and Bonjour or Wi-Fi addresses.
+- [x] Document prerequisites, preview commands and troubleshooting in the README.
+
+**Acceptance** — Marcell can follow the README, see the dark Hello World page on his Mac and iPad, and reload after saving edits.
+
+## 02. About me
+
+Give visitors a brief, personal introduction in Marcell's own voice.
+
+- [ ] Introduce Marcell and his preferred nickname, Mazuh.
+- [ ] Describe what he does in a few authentic lines. Consult him on personal wording as needed.
+- [ ] Include relevant social and professional links.
+- [ ] Confirm a contact method with Marcell and add it to the homepage.
+
+**Acceptance** — Visitors can quickly tell who Mazuh is, what he does and how to reach him. Marcell recognizes his voice in the copy, and visitors can follow LinkedIn for the full résumé.
+
+## 03. My projects
+
+Make independent software a central reason to visit the site.
+
+- [ ] Explore Marcell's public GitHub repositories.
+- [ ] Discuss the shortlist with Marcell and agree on featured projects.
+- [ ] Present the selection with a plain-language explanation of what each project does and why it helps.
+- [ ] Link to relevant applications, repositories, documentation or demos.
+
+**Acceptance** — Visitors can find the projects easily, understand which ones might help them without knowing the technology stacks, and follow a working link to try or explore each one.
+
+## 04. Beyond software
+
+Introduce Marcell's personal reflections, literary criticism, book reviews and essays.
+
+- [ ] Add a short personal section about these interests.
+- [ ] Identify [Caderno de Mazuh](https://notebook.mazuh.com/) as a Portuguese-language Substack publication and link directly to it.
+- [ ] Keep the section independent of Substack embeds, copied posts and synchronization.
+
+**Acceptance** — Visitors know what to expect and which language they will read before following the link. The section works without loading anything from Substack.
+
+## 05. Technical writing
+
+Help readers discover and enjoy technical articles. Start with one real article supplied or approved by Marcell. He handles WordPress migration himself.
+
+- [ ] Select the first article with Marcell and feature a curated selection on the homepage.
+- [ ] Create a dedicated archive and individual article pages.
+- [ ] Support English and Portuguese with visible language indicators, correct HTML language attributes and publication dates.
+- [ ] Set readable long-form typography and style code blocks, images, quotations, lists and tables.
+- [ ] Connect articles, archive and homepage with simple navigation.
+
+**Acceptance** — Readers can choose an article by topic, language and date, read it comfortably on a phone or desktop without page-wide horizontal scrolling, then return to the archive or home.
+
+## 06. Writing and publishing
+
+Let Marcell publish a technical article from one Markdown source through a simple Git workflow.
+
+- [ ] Define minimal article metadata and a reusable HTML template.
+- [ ] Convert Markdown with Pandoc and generate the archive automatically using Make and standard Unix tools.
+- [ ] Keep homepage features manually curated.
+- [ ] Provide simple build and preview commands compatible with `make ipad`.
+- [ ] Document a complete worked example in the README, from writing and previewing to publishing with Git.
+
+**Acceptance** — Following the example, Marcell can create one Markdown file, preview the article and updated archive on his iPad, and publish through Git without editing generated HTML or changing the featured selection.
+
+## 07. Visual identity and refinement
+
+Use the real content to refine the site's distinctive, minimalist dark identity.
+
+- [ ] Compare visual alternatives with Marcell using actual pages and gather feedback before choosing a direction.
+- [ ] Refine typography, color, spacing, proportions, layout and hierarchy.
+- [ ] Clarify links and interactive states.
+- [ ] Refine project presentation and long-form reading.
+- [ ] Check consistency across pages on mobile, tablet and desktop.
+
+**Acceptance** — Marcell has compared and approved the direction. Visitors can scan projects, identify links and comfortably read articles across screen sizes, with a consistent visual identity throughout.
+
+## 08. Sharing and discoverability
+
+Help people recognize pages in search results and shared links.
+
+- [ ] Write meaningful titles and meta descriptions and add a favicon.
+- [ ] Add Open Graph and appropriate article metadata.
+- [ ] Check social previews for the homepage and an article.
+- [ ] Assess whether a sitemap and `robots.txt` would help. Add them where useful.
+
+**Acceptance** — Visitors can distinguish the site and individual articles by their titles and descriptions. Shared previews accurately identify the linked page, and the favicon is recognizable in a browser tab.
+
+## 09. Accessibility and final polish
+
+Review the complete visitor and author experience. Use independent specialist reviews where useful.
+
+- [ ] Check semantic HTML, screen reader navigation and image alternatives.
+- [ ] Verify keyboard navigation, visible focus and color contrast.
+- [ ] Test responsive layouts and browser compatibility, including iPad Safari.
+- [ ] Check for broken links, performance issues and unnecessary complexity.
+- [ ] Follow the developer and publishing documentation and correct gaps.
+- [ ] Fix issues, retest affected flows and document remaining limitations.
+
+**Acceptance** — Visitors can navigate by keyboard, find projects and read articles across supported browsers and screen sizes. Marcell can resume previewing and publishing from the documentation and has reviewed any remaining limitations.
