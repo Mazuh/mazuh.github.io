@@ -57,8 +57,11 @@ nav {
   margin-top: 1rem;
 }
 
-a {
+nav a, h3 a {
   padding: 0.75rem 0;
+}
+
+a {
   color: var(--cyan);
   text-underline-offset: 0.25em;
 }

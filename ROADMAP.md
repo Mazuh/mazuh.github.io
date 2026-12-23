@@ -2,14 +2,14 @@
 
 Build a personal home for Marcell (Mazuh) where visitors can discover his independent software, technical articles and interests beyond engineering.
 
-**Current position** — 03. My projects is complete and approved. Next up is 04. Beyond software, awaiting Marcell’s instruction to begin. Marcell will configure email forwarding for `info@mazuh.com`.
+**Current position** — 04. Beyond software is complete and approved. Next up is 05. Technical writing, awaiting Marcell’s instruction to begin. Marcell will configure email forwarding for `info@mazuh.com`.
 
 Deliverable checkboxes track finished work. Milestone checkboxes also require acceptance and Marcell's approval. Follow [AGENTS.md](AGENTS.md) for each iteration.
 
 - [x] 01. Hello World
 - [x] 02. About me
 - [x] 03. My projects
-- [ ] 04. Beyond software
+- [x] 04. Beyond software
 - [ ] 05. Technical writing
 - [ ] 06. Writing and publishing
 - [ ] 07. Visual identity and refinement
@@ -55,9 +55,9 @@ Make independent software a central reason to visit the site.
 
 Introduce Marcell's personal reflections, literary criticism, book reviews and essays.
 
-- [ ] Add a short personal section about these interests.
-- [ ] Identify [Caderno de Mazuh](https://notebook.mazuh.com/) as a Portuguese-language Substack publication and link directly to it.
-- [ ] Keep the section independent of Substack embeds, copied posts and synchronization.
+- [x] Add a short personal section about these interests.
+- [x] Identify [Caderno de Mazuh](https://notebook.mazuh.com/) as a Portuguese-language Substack publication and link directly to it.
+- [x] Keep the section independent of Substack embeds, copied posts and synchronization.
 
 **Acceptance** — Visitors know what to expect and which language they will read before following the link. The section works without loading anything from Substack.
 
