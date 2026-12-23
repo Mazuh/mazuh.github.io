@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>“Problema da mochila”: algoritmo para empacotar itens com maior valor sem exceder o peso · Mazuh</title>
+  <link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+  <main class="reading">
+    <nav aria-label="Navegação">
+      <a href="../../../../">Início</a>
+      <a href="../../../../articles/">Todos os artigos</a>
+    </nav>
+    <article>
+      <header>
+        <h1>“Problema da mochila”: algoritmo para empacotar itens com maior valor sem exceder o peso</h1>
+        <p class="byline"><time datetime="2024-06-18">18 de junho de 2024</time> · Português</p>
+      </header>
+<p>Originalmente chamado <strong>Knapsack Problem</strong>, o Problema da Mochila é clássico para pessoas estudiosas da matemática e suas engenharias. Sua forma mais comum é: temos uma mochila com <strong>capacidade máxima de peso</strong> e vários <strong>itens inteiros</strong> com <strong>pesos</strong> e <strong>preços</strong> diferentes, então qual <strong>o maior lucro podemos guardar</strong> sem exceder o limite de peso da mochila? Especificamente é o <strong>0/1 Knapsack Problem</strong>, pois os itens são indivisíveis, isto é, cada item entra na mochila inteiro (1) ou é excluído (0), sem meio termo.</p>
+<p>Não é um exercício puramente teórico, possui varias aplicações práticas para otimização de recursos do mundo real. Resolveremos com a linguagem funcional <strong>Elixir</strong>. E, mais à frente, comentarei sobre como entreguei uma variação deste algoritmo em um aplicativo que contribuo.</p>
+<h2 id="a-interface-de-nossa-função-inputs-e-output">A interface de nossa função: <em>inputs</em> e <em>output</em> 🤖</h2>
+<p>Para fins didáticos, começarei expondo a interface.</p>
+<p>Será uma função <code>zero_one_knapsack</code>, cujo <strong>primeiro argumento</strong> é uma lista de itens (cada item sendo um mapa com chaves peso <code>weight</code> e preço <code>profit</code>), o <strong>segundo argumento</strong> será a capacidade máxima da mochila, enquanto o <strong>retorno</strong> será o preço máximo possível de ter sido armazenado.</p>
+<p>Os números são todos inteiros, ainda para fins didáticos.</p>
+<pre class="elixir"><code>@spec! zero_one_knapsack(
+         [%{profit: integer(), weight: integer()}],
+         integer()
+       ) :: integer()</code></pre>
+<h2 id="tdd-casos-de-teste-básicos-do-01-knapsack-problem">TDD: casos de teste básicos do <em>0/1 knapsack problem</em></h2>
+<h3 id="casos-básico-coube-um-item">Casos básico: coube um item</h3>
+<p>Busquei na Internet alguns casos simples para ir me orientando se acertei o “alvo” ou não durante a programação. Assim os escrevi no framework nativo de testes automatizados <code>ExUnit</code> da Elixir. Vejamos rapidinho o código e explicarei imediatamente depois:</p>
+<pre class="elixir"><code>test &quot;W = 4, profit[] = {1, 2, 3}, weight[] = {4, 5, 1}&quot; do
+  objects = [
+    %{profit: 1, weight: 4},
+    %{profit: 2, weight: 5},
+    %{profit: 3, weight: 1}
+  ]
+
+  weight_limit = 4
+
+  assert zero_one_knapsack(objects, weight_limit) == 3
+end</code></pre>
+<p>Usarei como unidades arbitrárias “kg” e “$” apenas por verossimilhança, mas poderiam ser quaisquer outras.</p>
+<p>Vejamos, no primeiro teste, a <strong>capacidade da mochila é de 4kg</strong>, e os itens possíveis são o primeiro <strong>$1 pesando 4kg</strong>, o segundo <strong>$2 pesando 5kg</strong> e o terceiro <strong>$3 pesando 1kg</strong>. O resultado é que o <strong>melhor lucro a ser armazenado é $3</strong>.</p>
+<p>Por quê?</p>
+<p>Dentre os itens possíveis, já temos que o <strong>segundo item</strong> jamais será considerado pois seu peso <strong>5kg excede a capacidade</strong> da mochila de 4kg.</p>
+<p>Sobram o <strong>primeiro</strong> e <strong>terceiro</strong>, então optaremos por <strong>guardar o terceiro por ter maior lucro $3</strong>. Pondo este terceiro item de $3 pesando 1kg, <strong>a mochila ficará com 3kg de capacidade</strong>, pois é a capacidade anterior menos o peso que armazenamos.</p>
+<p>Repetiremos o algoritmo. Porém agora <strong>só sobrou o primeiro item</strong> e a capacidade <strong>restante da mochila é de 3kg</strong>. O tal <strong>primeiro item</strong> tem peso <strong>4kg que excede a mochila</strong>, então essa nossa filtragem inicial o exclui.</p>
+<p><strong>Não restam mais itens</strong> a se considerar depois disso. E é quando decidimos por parar.</p>
+<p>Ao fim, só conseguimos armazenar o segundo item de $3 e 1kg. Logo, <strong>o máximo de valor armazenado foi $3</strong>.</p>
+<h3 id="caso-estranho-mas-ainda-básico-nada-coube">Caso estranho, mas ainda básico: nada coube</h3>
+<p>Já <strong>o outro exemplo resultou em 0</strong>, não conseguiu armazenar nada, pois todos os itens possíveis excediam a capacidade da mochila:</p>
+<pre class="elixir"><code>test &quot;W = 3, profit[] = {1, 2, 3}, weight[] = {4, 5, 6}&quot; do
+  objects = [
+    %{profit: 1, weight: 4},
+    %{profit: 2, weight: 5},
+    %{profit: 3, weight: 6}
+  ]
+
+  weight_limit = 3
+
+  assert zero_one_knapsack(objects, weight_limit) == 0
+end</code></pre>
+<h3 id="caso-um-pouco-mais-complicado-couberam-dois-itens">Caso um pouco mais complicado: couberam dois itens</h3>
+<p>Por fim, um exemplo mais complicado, em que dois itens couberam na mochila:</p>
+<pre class="elixir"><code>test &quot;W = 50, profit[] = {60, 100, 120}, weight[] = {10, 20, 30}&quot; do
+  objects = [
+    %{profit: 60, weight: 10},
+    %{profit: 100, weight: 20},
+    %{profit: 120, weight: 30}
+  ]
+
+  weight_limit = 50
+
+  assert zero_one_knapsack(objects, weight_limit) == 220
+end</code></pre>
+<p>O comportamento não teve nada de diferente, mas este exemplo deixa mais óbvio a necessidade de repetição: a gente não para de tomar decisões só porque um item coube, mas porque as possibilidades restantes acabaram.</p>
+<p>Inicialmente todos os itens eram possíveis pelo peso, então entrou primeiro <strong>o de maior lucro $120 pesando 30kg</strong>. O novo limite <strong>desceu de 50 para 20kg</strong> após isso. Os outros dois continuavam possíveis, então entrou o de maior lucro dentre eles que era o de <strong>$100 pesando 20kg</strong>, fazendo o limite <strong>descer de 20 para 0kg</strong>. E o item restante de <strong>10kg já excedia</strong> este limite e não podia ser mais considerado. Ao fim, o somatório dos itens armazenados deu <strong>$120 + $100 = $220</strong>.</p>
+<h2 id="o-algoritmo-da-mochila">O algoritmo da mochila 🎒</h2>
+<h3 id="passo-a-passo">Passo a passo</h3>
+<p>Lendo atentamente o comportamento descrito na justificativa dos testes acima, já temos o nosso algoritmo: dada a capacidade atual, <strong>filtramos os itens que cabem</strong> e dentre estes <strong>guardaremos o de maior valor</strong>, depois usamos <strong>os itens restantes</strong> e a <strong>capacidade restante</strong> para <strong>repetirmos</strong> as mesmas tomadas de decisão. Segue um fluxograma mais detalhado:</p>
+<p><a href="https://github.com/Mazuh/knapsack/blob/main/flowchart.mermaid"><img src="figure-1.png" alt="Fluxograma gerado em Mermaid com os passos. A imagem é um link para o arquivo que gerou essa imagem, está no GitHub." width="899" height="1231" loading="lazy"></a></p>
+<p>Refletiremos um pouco sobre esse algoritmo acima.</p>
+<p>Uma primeira análise é que esse algoritmo é “guloso” (<em>greedy</em>), porque decisões são tomadas usando apenas o que há disponível naquele passo da repetição, decisões do passado são imutáveis e as do futuro são ignoradas.</p>
+<h3 id="p-ou-np">P ou NP?</h3>
+<p><a href="figure-2.png"><img src="figure-2.png" alt="Matematicamente, isso é expresso como &quot;a combinação maximizada&quot; de n itens. Dado que seu somatório de lucros v para i = 1 até n de v_i * x_i. Mas imposto que o somatório de pesos w para i = 1 até n de w_i * x_i deve ser menor ou igual a um limite de peso W. Além disso, cada variável de decisão x_i só pode ter um valor de 0 ou 1." width="874" height="324" loading="lazy"></a></p>
+<p>A fórmula acima é <strong>a definição mais formal</strong> do problema. Podemos encontrar a <strong>melhor resposta por força bruta</strong> em tempo não polinomial, isto é, pode até demorar mais do que o tempo de existência humana. Enquanto é bem fácil checar <strong>rapidamente se é válida ou não</strong> através do somatório acima, ou seja, em tempo polinomial.</p>
+<p>O que quero dizer é que estamos diante de <strong>um problema NP-completo</strong>. O impacto disso na prática é que é bem mais fácil e rápido computacionalmente validar a solução do que chegar até a solução perfeita. A melhor resposta sempre será conseguida somente via força bruta testando todas as combinações, mas nosso algoritmo guloso encontrará soluções muito boas pra maior parte dos casos.</p>
+<p>Resolver problemas assim com maior eficiência está dentre os grandes desafios da humanidade.</p>
+<h2 id="implementando-o-knapsack-em-elixir">Implementando o Knapsack em Elixir</h2>
+<p>Agora, seguiremos para a implementação. Para quem está familiarizado com linguagens funcionais, não temos loops procedurais como <code>for</code> e <code>while</code>, então usaremos <strong>funções de alta ordem</strong> (<em>high-order functions</em> ou HOF) como <code>map</code> e <code>filter</code> para que funções usem outras funções em prol de transformação de valores. E também usaremos <strong>recursão</strong>. 👽</p>
+<p>Começaremos do maior nível de abstração. A função <code>zero_one_knapsack</code> anteriormente definida:</p>
+<pre class="elixir"><code>def zero_one_knapsack(items, weight_limit) do
+  keep_packing(items, weight_limit)
+  |&gt; Enum.map(&amp; &amp;1.profit)
+  |&gt; Enum.sum()
+end</code></pre>
+<p>O código acima assume que haverá uma função <code>keep_packing</code> que retornará uma lista de todos os itens empacotados, e em seguida para cada item empacotado a gente pega o lucro e os soma. Em outras palavras, essa função integra a entrada, orquestra funções menores e assegura a saída, pouca lógica propriamente dita.</p>
+<p>Dei o nome de “continue empacotando” para aquela função apenas para dar uma noção de “movimento” a ela, pois é esperado que seja recursiva, então deixar claro usando a palavra no gerúndio (empacota<strong>ndo</strong>) é um hábito meu.</p>
+<p>Agora, aos detalhes de implementação, a <code>keep_packing</code> a seguir:</p>
+<pre class="elixir"><code>defp keep_packing(items, weight_limit) do
+  {biggest_item, items_remaining} =
+    items
+    |&gt; Enum.filter(&amp;(&amp;1.weight &lt;= weight_limit))
+    |&gt; pop_biggest_profit()
+
+  if is_nil(biggest_item) do
+    []
+  else
+    weight_remaining = weight_limit - biggest_item.weight
+    [biggest_item | keep_packing(items_remaining, weight_remaining)]
+  end
+end</code></pre>
+<p>A cada passo da recursão, a gente filtra os itens que não cabem mais e separa qual deles é o mais lucrativo. Se não houve nada a ser extraído (tipo se nada sobrou depois da filtragem), então paramos por aqui. Mas caso algo haja um maior, então tal item atual é posto numa lista junto do próximo item. E dado que isso é uma recursão, o próximo item é apenas a repetição desta mesma tomada de decisão, porém com o peso recalculado e a lista já filtrada (e com o item já escolhido excluído dela para não ser pego duas vezes).</p>
+<p>Arrisco dizer que esse algoritmo está mais simples do que o fluxograma.</p>
+<p>Agora, para fechar as lacunas, usamos uma função “mágica” ali que é <code>pop_biggest_profit</code> que separa o item mais lucrativo dos demais. A implementação dela é esta, recebendo a lista de itens e retornando uma tupla:</p>
+<pre class="elixir"><code>defp pop_biggest_profit(items) do
+  biggest = Enum.max_by(items, &amp; &amp;1.profit)
+  rest = List.delete(items, biggest)
+  {biggest, rest}
+end</code></pre>
+<p>Esta funçãozinha em particular irá sempre até o fim mesmo, pois o item mais lucrativo pode estar tanto no início da lista quanto no final da coleção, assim não vale a pena fazer nenhum loop customizado para otimizar, só confiar no básico da biblioteca tá ok. Assim, é encontrado o maior item <code>biggest</code> baseado na propriedade <code>profit</code>, depois uma versão nova da lista <code>rest</code> excluindo esse item é criada, e por fim uma tupla retornando ambos é criada.</p>
+<p>Rodando aqueles testes, está tudo nos conformes:</p>
+<p><img src="figure-3.png" alt="Screenshot de um terminal. Notebook de Marcell, comando &quot;mix test&quot;, resultando como &quot;finalizado em 0.01 segundos&quot; após 3 sucessos e 0 falhas." width="577" height="100" loading="lazy"></p>
+<p>Tá em um <a href="https://github.com/Mazuh/knapsack/tree/main">repositório no GitHub</a> caso queira clonar e rodar exatamente o mesmo que eu acima ou ver o código inteiro de uma vez só.</p>
+<h2 id="e-a-complexidade-computacional">E a complexidade computacional?</h2>
+<h3 id="é-difícil-vamos-pensar">É difícil, vamos pensar</h3>
+<p>De antemão, lembre que <strong>o problema em si tem muitas variações</strong> e cada variação tem múltiplas formas de <strong>implementação</strong>. Então só procurar no Google ou perguntar ao Chat GPT provavelmente não é satisfatório — eu tentei e as respostas foram em geral meias-verdades, nunca considerando todas as características e decisões tomadas aqui. Possivelmente por ser em Elixir, isso dificultou a vida das IAs, pois há menos conteúdo para tentarem imitar.</p>
+<p>Lendo o código por alto, são observadas várias <strong>operações lineares de filtro e mapeamento</strong>, aparentemente <strong>nunca aninhadas</strong>, o que é indício de complexidade <strong>linear</strong>. Mas temos dois fatores complicadores aqui, a <strong>recursão</strong> e o fato de <strong>não sabemos</strong> quais itens vão “sumir” a cada iteração. Cada passo toma suas decisões arbitrárias que impactam na seguinte. Sem olhar pra quantidade de itens, é possível que <strong>só um caiba (ou nenhum)</strong>, assim a repetição para logo no início. Mas também é possível que <strong>todos caibam</strong>, fazendo o algoritmo tomar uma decisão para cada item.</p>
+<h3 id="complexidade-em-big-o-do-knapsack">Complexidade em Big O do Knapsack</h3>
+<p>Dito isso, arrisco responder que em tempo é <strong>linear O(n) no melhor caso</strong>, quando a primeira iteração confirma que coube nada ou só um item, não precisando avançar para uma segunda. Mesmo neste caso, a confirmação ocorre após a exploração da lista inteira de itens, pois não sabemos se o mais valioso está no começo ou no fim da coleção, ou sequer quais cabem na mochila. Interessante comentar que, mesmo havendo várias operações lineares, estão todas uma atrás da outra, dando <em>n+n+…+n=c*n</em>, porém o coeficiente <em>c</em> é constante e independente, logo ignorado para a notação Big O.</p>
+<p>Ainda me aventurando nesta arte analítica das mentes eruditas, diria que a complexidade é <strong>quadrática O(n^2) no pior caso</strong> em que todos os itens cabem na mochila. Pois sabendo que cada decisão explora todos os <em>n</em> itens da coleção linearmente, a recursão aninhará isso forçando esse mesmo padrão linear a se repetir <em>n</em> vezes, ou seja, as funções combinadas dão <em>n*n=n^2</em>. Interessante comentar que neste caso, a recursão diminuirá em 1 a quantidade de itens da próxima recursão, assim na primeira vez serão <em>n</em>, na segunda <em>n-1</em>, na terceira <em>n-2</em>, que expressando matematicamente em <em>n+(n-1)+(n-2)…+1</em> é equivalente à progressão aritmética <em>[(n+1)/2]*n</em>, mas novamente os termos constantes e independentes são ignorados nos trazendo de novo até <em>n*n</em>.</p>
+<h2 id="variação-do-knapsack-no-app-da-cumbuca">Variação do Knapsack no app da Cumbuca</h2>
+<p>Uma aplicação disso na vida real foi no aplicativo em que contribuo chamado <a href="https://www.cumbuca.com/">Cumbuca</a>, que possui uma funcionalidade em que podemos cadastrar um cartão de crédito em (por exemplo) um serviço de <em>streaming</em>, e cada mensalidade <strong>deste único cartão vai descontar do dinheiro de várias pessoas ao mesmo tempo</strong>. Assim, todo mundo de um certo grupo paga automaticamente.</p>
+<p>A princípio, se uma das pessoas não tiver saldo disponível, o pagamento é recusado. Mas isso <strong>opcionalmente é flexibilizado</strong>, e caso algumas pessoas não possam pagar, as outras irão compensar (e até gerar cobrança para depois). E aí que entra <strong>o problema</strong>: como flexibilizar o pagamento de forma que cada pessoa pagante contribua o máximo possível dentro de sua disponibilidade de saldo?</p>
+<p>Se você analisar ao pé da letra, pode parecer diferente, afinal qual é “a mochila” aí nisso tudo? Acontece que a primeira solução do problema, quando o resolvi, estava <strong>idêntica</strong> à solução que fizemos acima. Mas… o mundo real é mais caótico.</p>
+<p><img src="figure-4.jpg" alt="Foto de tela do app Cumbuca. Há uma tela de configuração de cartão, mostrando a divisão entre Marcell e Amanda, cada um com 50% dos pagamentos, e em baixo uma caixa marcando que desejam flexibilizar os pagamentos entre si." width="1170" height="1685" loading="lazy"></p>
+<p>Dentre as diferenças: há <strong>muitas mochilas</strong> de origem (saldos disponíveis) e destino (contribuições no pagamento); há <strong>pesos em porcentagem</strong> (a princípio o rateio é na porcentagem que os usuários definem e essa proporção deve ser refletida ao final das compensações); os <strong>dinheiros não são números inteiros</strong> porém precisam ser arbitrariamente arredondados com frequência (não faz sentido cobrar 1,00009 de ninguém e nem é possível dividir R$ 0,01 entre duas pessoas); e coisas do tipo.</p>
+<p>Mas o raciocínio é quase o mesmo: várias iterações, usar o valor e peso das contribuições sem estourar o saldo, mirar no valor final, e ter o zelo de precisão que toda operação financeira precisa ter. Naturalmente, não posso revelar todos os detalhes do problema e da solução. Mas é só experimentar as funções de cartão da <a href="https://www.cumbuca.com/">Cumbuca</a> para observar tudo isso em ação. 😉</p>
+<p>Um “truque” que deu muito certo foi usar o máximo possível <strong>a natureza do NP-completo a nosso favor</strong>. Isto é, aceitar que <strong>o algoritmo não vai encontrar a resposta perfeita</strong>, mas ir fazendo o máximo possível de ajustes finos (via testes unitários) para manter tudo mais previsível. O último pulo do gato é lembrar que pro <strong>NP-completo é fácil checar se o resultado está correto</strong>, portanto uma ideia interessante é o próprio algoritmo validar seu resultado antes de chamar efeitos colaterais como movimentar dinheiros… quase como o <em>checksum</em> feito pelo HTTP para confirmar se pacotes TCP chegaram íntegros entre pontas.</p>
+<p>Mas antes que eu me distraia mais, terminarei a postagem por aqui. Caso essa experiência tenha sido útil pra você ou até se você tem algo a acrescentar/corrigir nas minhas análises, é só me encontrar nas redes sociais. 👋🏼</p>
+    </article>
+    <nav aria-label="Navegação">
+      <a href="../../../../">Início</a>
+      <a href="../../../../articles/">Todos os artigos</a>
+    </nav>
+  </main>
+</body>
+</html>

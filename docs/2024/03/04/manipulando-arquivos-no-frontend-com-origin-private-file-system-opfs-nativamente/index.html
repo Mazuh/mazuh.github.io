@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manipulando arquivos no frontend com Origin Private File System (OPFS) nativamente · Mazuh</title>
+  <link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+  <main class="reading">
+    <nav aria-label="Navegação">
+      <a href="../../../../">Início</a>
+      <a href="../../../../articles/">Todos os artigos</a>
+    </nav>
+    <article>
+      <header>
+        <h1>Manipulando arquivos no frontend com Origin Private File System (OPFS) nativamente</h1>
+        <p class="byline"><time datetime="2024-03-04">4 de março de 2024</time> · Português</p>
+      </header>
+<h2 id="o-que-é-a-opfs-por-que-existe">O que é a OPFS? Por que existe?</h2>
+<p>A OPFS é um conjunto de funções <strong>nativas do navegador</strong> para manipular arquivos. A melhor tradução livre seria “sistema de arquivos privados por origem”. Dissecaremos isso por um momento. Por <strong>sistema de arquivos</strong>, imagine a comum analogia de criar pastas, ler arquivos, coisas assim. E com <strong>privados por origem</strong>, entenda que cada domínio possui seu próprio sistema de arquivos.</p>
+<p>Assim, um primeiro domínio <code>foo.com.br</code> tem seus diretórios, subdiretórios e arquivos na sua OPFS. E <code>bar.com.br</code> tem os seus em um escopo diferente. Esses conteúdos não são acessíveis entre si, um site não pode ler a OPFS do outro. E vai além: o browser garante também que a <strong>OPFS não acessa os arquivos normais do usuário</strong>, ou seja, essa API não consegue ver seus downloads, fotos e documentos (relaxe).</p>
+<p>A vantagem desse isolamento todo, é que que você não precisa pedir permissão do usuário, porque não há nada de terrível possível. Então sem “popups” na cara da pessoa alarmando sobre uso de arquivos, sem perguntar “salvar como” e afins.</p>
+<h2 id="outro-localstorage-então">Outro LocalStorage então? 🤔</h2>
+<p>Se você desenvolve em frontend, já deve estar familiarizado com o clássico LocalStorage para persistências mais perenes. As duas ideias têm sua <strong>similaridade</strong>, mas os casos de uso e os níveis das APIs são muito diferentes. A começar que OPFS é uma API de abstração menor, ou seja, “código mais próximo da máquina”, mais verboso, mais detalhes a pensar. Use a OPFS se for realmente precisar de suas vantagens.</p>
+<p>Na humilde opinião deste escritor, dois pontos são mais relevantes.</p>
+<p>A primeira vantagem é quanto a <strong>volume</strong>. Cada browser tem sua política diferente, mas a OPFS é a que mais possui capacidade de armazenamento. Por exemplo, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria">neste momento que vos escrevo, segundo a MDN</a>, cada domínio consegue usar de 10% a 60% do tamanho total do disco da máquina inteira, enquanto LocalStorage é limitado a 5 MiB.</p>
+<p>O segundo diferencial é que OPFS tem <strong>mais potencial de otimização</strong>, escalando mais — uma característica rara de gerar preocupação para client side. Um LocalStorage é, para quem programa, um grande documento guardando dados em chave-valor, sem índices configuráveis, então sua leitura e escrita são (com alguma sorte) otimizadas arbitrariamente pelo browser. Já a OPFS já está naturalmente em <em>sharding</em>, isto é, os dados estão separados e organizados, afinal é assim que a gente usa qualquer sistema de arquivos intuitivamente, você lê e escreve diretamente apenas no que quer. É como se os nomes de arquivos fossem os índices únicos dentro de uma árvore de pastas.</p>
+<h2 id="mas-e-o-indexeddb">Mas e o IndexedDB?</h2>
+<p>Uma menção de honra é que até agora a melhor alternativa estava sendo o IndexedDB, bem popular para suporte <em>offline-first</em>. Porém embora <strong>sua ideia seja boa</strong>… na prática há tantos problemas <a href="https://gist.github.com/pesterhazy/4de96193af89a6dd5ce682ce2adff49a">que seria necessário um novo artigo inteiro para discutir</a>. 🤐</p>
+<p>Mas, resumidamente: desde sempre temos problemas de algumas sintaxes JS sem implementação nos browsers, regras CSS diferentes, APIs com <em>polyfill</em>, imagine então um gerenciador inteiro de banco de dados?! Embora OFPS seja muitíssimo mais “grosseira”, tem bem menos margem pra erros, é quase 1:1 com o sistema de arquivos do sistema operacional já ali disponível.</p>
+<h2 id="crie-pastas-e-arquivos-pelo-frontend">Crie pastas e arquivos pelo frontend 🧑🏽‍💻</h2>
+<p>Sim, foi muito debate arquitetural até agora. Mas mãos à obra. <strong>Criaremos uma pasta</strong> e <strong>escrevemos um arquivo</strong> JSON nela.</p>
+<p>A base de tudo é a <strong>raiz do sistema de arquivos</strong> privado de seu domínio:</p>
+<pre class="javascript"><code>const opfsRoot = await navigator.storage.getDirectory();</code></pre>
+<p>A partir dessa <em>root</em>, criamos quantas subpastas quisermos (no exemplo, um <strong>subdiretório</strong> chamado <code>"people/"</code>):</p>
+<pre class="javascript"><code>const directoryHandle = await opfsRoot.getDirectoryHandle(
+  &quot;people&quot;,
+  { create: true },
+);</code></pre>
+<p>E <strong>dentro desse subdiretório</strong>, instanciaremos um <em>proxy</em> para um <strong>arquivo</strong> chamado <code>"mazuh.json"</code> para finalmente manipularmos seu conteúdo:</p>
+<pre class="javascript"><code>const filename = &quot;mazuh.json&quot;;
+
+const fileHandle = await directoryHandle.getFileHandle(filename, {
+  create: true,
+});</code></pre>
+<p>Até agora foi só <em>boilerplate</em>. O máximo de alteração que houve foi a criação de uma nova pasta e novo arquivo caso estes não existam, por causa das <em>flags</em> de <code>create: true</code>.</p>
+<p>Implementeremos então uma função para cada operação básica, respectivamente <strong>ler</strong>, <strong>escrever</strong> e <strong>apagar</strong> o arquivo:</p>
+<pre class="javascript"><code>const readJsonFile = async () =&gt; {
+  const file = await fileHandle.getFile();
+  const text = await file.text();
+  return text ? JSON.parse(text) : null;
+};
+
+const writeJsonFile = async (obj) =&gt; {
+  const writableFileStream = await fileHandle.createWritable();
+
+  try {
+    await writableFileStream.write(JSON.stringify(obj));
+  } finally {
+    await writableFileStream.close();
+  }
+};
+
+const removeFile = async () =&gt; {
+  return directoryHandle.removeEntry(filename);
+};</code></pre>
+<p><img src="figure-1.png" alt="Ilustração de uso das funções criadas acima de ler, escrever e remover. Não é muito necessária para a compreensão do texto." width="1184" height="440" loading="lazy"></p>
+<p>Essencialmente <strong>é tudo <em>async</em> aí</strong>, pois como o código JS estará numa única thread lidando com coisas de UI, não queremos que I/O de disco trave o comportamento geral da aplicação web — ou seja, não queremos seu React lento porque o disco rígido da pessoa é lento.</p>
+<p>Porém, há versões <em>sync</em> (ou, ao menos, que retornam o valor direto e não <code>Promise</code>) disso tudo, disponíveis para <em>web workers</em> em <em>thread</em> separada. Inclusive, o suporte à OPFS nesse contexto “síncrono” é até maior, há mais funções. Por exemplo, hoje no Safari, o código de exemplo acima não funciona completamente, pois não implementaram ainda a <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle/createWritable">escrita por <em>streams</em> assincronamente</a>.</p>
+<p>E por falar em <em>stream</em> de escrita, note que essa operação em particular precisará de “fechar” manualmente o arquivo ao fim com método <code>close</code>, sinalizando ao sistema operacional que aquele arquivo já está disponível para uso.</p>
+<p>E é isso. 💅🏽 Usando o Chrome 122 em diante, se copiar e colar esses <em>snippets</em> no console do navegador, as funções já estarão disponíveis pra uso.</p>
+<p>Pessoalmente, acho muito “estranho” de sair copiando e colando esses <strong>códigos tão delicados de recursos compartilhados</strong>, sem falar das <strong>diferenças cruciais</strong> entre as operações (como a escrita precisar do <code>close()</code> , mas a leitura não). Por isso, é uma boa <strong>decisão arquitetural</strong> acessar a OPFS apenas usando funções customizadas como essas, impedindo que vazem esses detalhes tão delicados de comunicação entre máquinas para ambientes onde a lógica está focada na interação com humanos. 🧑🏻‍🔬</p>
+<p>Eu iria além e faria um adaptador específico para cada tipo de recurso/arquivo, no nosso exemplo seria um módulo <code>"people-opfs-service.js"</code> talvez. Pois uma entidade pode permitir, por exemplo, só leitura e criação de arquivos como um backup para atividades analíticas, já outra entidade tem operações transacionais mais complexas ou até em massa para vários arquivos ao mesmo tempo. Enfim, <strong>se a aplicação é <em>offline-first</em>, ela precisa do “próprio backend interno”</strong> centralizando e focalizando a manutenção de lógicas importantes assim.</p>
+<h2 id="listando-conteúdos-de-um-subdiretório">Listando conteúdos de um subdiretório</h2>
+<p>Já vimos como remover um arquivo a partir de um diretório, mas faltou dizer como <strong>listar quais arquivos</strong> estão dentro dele, afinal ninguém decora nomes <em>hardcoded</em> na vida real. Criaremos uma nova função customizada:</p>
+<pre class="javascript"><code>const listFilenames = async () =&gt; {
+  const entries = directoryHandle.entries();
+
+  const filenames = [];
+  for await (const [filename] of entries) {
+    filenames.push(filename);
+  }
+
+  return filenames;
+};</code></pre>
+<p><img src="figure-2.png" alt="Ilustração de uso da função criada para listagem. Não é muito necessária para a compreensão do texto." width="862" height="110" loading="lazy"></p>
+<p>Pode ser que alguém considere haver muito “karatê” aí nesse código.</p>
+<p>É que esse método <code>entries()</code> retorna um “iterável prometido”, os elementos da lista não existem ainda e vão sendo carregados pelo <code>await</code> a cada passo do loop.</p>
+<p>Cada elemento resolvido é uma tupla fazendo atribuição via desestruturação (<em>destructuring assignment</em>), como em <code>[filename, fileHandler] = arr</code> , porém a gente só quer o primeiro valor e ficou <code>[filename] = arr</code> mesmo. O segundo valor, que decidimos ignorar, seria o <em>file handler</em> para já ir ler e escrevendo aí durante o loop se fosse necessário.</p>
+<p>Tudo isso vai alimentando a coleção de <code>filenames</code> retornada ao fim, que são <em>strings</em> normais.</p>
+<p>😇 Em outras palavras, as entradas da OPFS são <em>lazy loaded</em> e nós queremos prover algo mais <em>eager loaded</em> que o resto do código consuma mais confortavelmente. Antes era uma “promessa” de que haveria valores, e então forçamos ela a se concretizar para a saída.</p>
+<h2 id="cuidado-para-não-esgulepar-a-opfs">Cuidado para não esgulepar a OPFS 👩🏽‍🚒</h2>
+<p>Concentramos os exemplos em: listagem de arquivos e leitura/escrita/remoção de cada. E isso é praticamente todo o suporte útil hoje. Se você já usou a “mãe espiritual” da OPFS, a FS do Node, você deve ter sentido falta de outras operações como renomear arquivos, copiar e colar, fazer <em>append</em> e coisas assim. Tá faltando mesmo, essa API é nova. Mas, na prática, isso põe em risco a <strong>atomicidade</strong> de certas operações, porque por exemplo para renomear um arquivo temos que remover o antigo, adicionar seu conteúdo em um novo e rezar para que nada dê errado no meio do caminho deixando o estado inconsistente.</p>
+<p>Naturalmente você pode fazer mais do que rezar, sim, mas na volta eu te conto. 👀</p>
+<p>E por falar em transações, o uso <strong>concorrente</strong> pode ser problemático. Imagine <strong>múltiplas abas usando o mesmo arquivo</strong>, como gerenciar essas prioridades e manter a <strong>interface acurada</strong> para o usuário? Arquivos por si só não possuem esquema de transações nem supervisões como <em>hooks</em> avisando qual arquivo mudou. Uma solução até bem ok de começo é <a href="https://en.wikipedia.org/wiki/Polling_(computer_science)"><em>polling</em></a>, checando arquivos de interesse de tempos em tempos para sincronizar. Outra mais dramática é apenas permitir que a pessoa use uma única aba por vez. Ou até só aceitar que certas inconsistências possam existir. Em geral quanto mais sua aplicação dependa do “modo offline”, mais rígidas serão suas decisões aqui.</p>
+<p>Um cuidado bacana é evitar <em>leaks</em>. Vazamento de memória (e recursos de forma geral) é um risco quando se manipula uma API de baixa abstração assim. Os gatilhos mais comuns são <strong>esquecer de dar <code>close</code></strong> na <em>streams</em> de escrita <strong>mesmo após erros</strong> e não implementar direito <strong>funções de <em>cleanup</em> de componentes de UI</strong> (como a saída de <code>useEffect</code> em React). O usuário vai usando, esses probleminhas vão acumulando, e quando você percebe tá tudo travando e só resolve fechando e abrindo de novo.</p>
+<p>E por fim, lembre que há um motivo para dizermos que a <strong>memória RAM é a memória principal</strong> em estudos sobre organização e arquitetura de computadores. Ou seja, <strong>não trate levianamente o disco do usuário como se fosse uma “variável global”</strong>. Então imagine que queremos atualizar o conteúdo de um arquivo em tempo real a medida que o usuário digita as alterações num <em>input</em>: prefira proteger a função de edição com um <a href="https://lodash.com/docs/4.17.15#debounce">debounce</a>, para que 50 teclas digitadas não se tornem sempre 50 combos de leitura e escrita. Dá uma segurada aí.</p>
+<h2 id="prova-de-conceito-postmaiden">Prova de conceito: Postmaiden ✨</h2>
+<p>Como já deve ter notado, o melhor <strong>caso de uso da OPFS</strong> é algo que <strong>dê um peso enorme ao requisito de ser <em>offline-first</em></strong>, ou seja, prioritariamente funcione só com o lado cliente sem guardar dados em servidor externo, a parte online (se houver) sendo algo completamente opcional.</p>
+<p>Dito isso, <strong>tudo o que foi explicado aqui foi aplicado</strong> no projeto <a href="https://app.postmaiden.com.br/"><strong>Postmaiden</strong></a>, uma alternativa ao clássico Postman para testar APIs HTTP. Está sendo construído em público e gerando conteúdos técnicos como este. A ideia é projetar todas as funcionalidades para funcionar sem servidores intermediários, provendo mais “privacidade industrial” para quem constrói e testa esses <em>endpoints</em>.</p>
+<p><img src="figure-3.png" alt="Demonstração do Postmaiden funcionando. Há um teste de requisição HTTP para uma API gratuita que gera fatos aleatórios sobre gatos. Mostra um 200 OK, com o corpo &quot;gatos possuem audição supersônica&quot; num JSON, dados básicos de performance indicando que o tempo de resposta foi de 98ms, método GET usado e cabeçalhos." width="1414" height="799" loading="lazy"></p>
+<h2 id="bora-contribuir-também">Bora contribuir também?</h2>
+<p>Ainda há desafios a serem resolvidos, não só com a OPFS. O código é tá aberto e você pode ver isso tudo sendo posto em prática. Então é só me procurar lá no <a href="https://twitter.com/marcell_mz">X (ex-Twitter) por @marcell_mz</a> se quiser ajudar ou abrir uma issue no <a href="https://github.com/MazuhSoftwares/postmaiden">GitHub do Postmaiden</a>.</p>
+    </article>
+    <nav aria-label="Navegação">
+      <a href="../../../../">Início</a>
+      <a href="../../../../articles/">Todos os artigos</a>
+    </nav>
+  </main>
+</body>
+</html>

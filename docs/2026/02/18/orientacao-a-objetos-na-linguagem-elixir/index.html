@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orientação a Objetos na linguagem Elixir?! · Mazuh</title>
+  <link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+  <main class="reading">
+    <nav aria-label="Navegação">
+      <a href="../../../../">Início</a>
+      <a href="../../../../articles/">Todos os artigos</a>
+    </nav>
+    <article>
+      <header>
+        <h1>Orientação a Objetos na linguagem Elixir?!</h1>
+        <p class="byline"><time datetime="2026-02-18">18 de fevereiro de 2026</time> · Português</p>
+      </header>
+<p>A linguagem Elixir é projetada baseada no <strong>Paradigma Funcional</strong> e em princípios de <strong>imutabilidade</strong>. Se você vem de outra linguagem, percebe a diferença gritante, não há sequer imperativos tradicionais como <code>for</code>, <code>while</code>, <code>class</code> ou <code>return</code>. Hoje pretendo subverter isso e <strong>criar um código Elixir com instâncias, encapsulamento e métodos</strong>, que deixaria qualquer programador(a) de Java orgulhoso(a).</p>
+<h2 id="não-façam-isso-em-casa">Não façam isso em casa… 💀</h2>
+<p><img src="figure-1.png" alt="Person.new(&quot;marcell&quot;) cria uma pessoa. Depois de person.set_name.(&quot;amanda&quot;), a saudação muda de “hello i am marcell” para “hello i am amanda”." width="708" height="306" loading="lazy"></p>
+<p><strong>Depois mostro como implementei,</strong> mas por ora vamos digerir o código acima:</p>
+<ul>
+<li>Há uma “classe” chamada <code>Person</code>.</li>
+<li>Uma nova instância <code>person</code> gerada via construtor <code>new</code>.</li>
+<li>Há um atributo privado para o nome, está encapsulado mas há um <em>setter</em>.</li>
+<li>O método <code>set_name</code> do nome alterou dados da mesma “instância” chamada <code>person</code>, isto é, invocar <code>get_name</code> em diferentes pontos do código produziria resultados diferentes, exatamente o tipo de imprevisibilidade mental que os amantes de OOP gostam.</li>
+<li>E por fim um método <code>greet</code> apenas para charme dando olá.</li>
+</ul>
+<p>Muita coisa do que afirmei acima não é exatamente verdade, mas tenha calma, vamos construindo o raciocínio a partir dessa visão simplista.</p>
+<h2 id="processos-em-elixir">Processos em Elixir</h2>
+<p>Antes, preciso dar um contexto. O motivo mais técnico de <strong>Elixir precisar tanto de imutabilidade</strong> é porque há muitas features nativas na linguagem para concorrência, paralelismo, tolerância a falhas, escalabilidade. <strong>A linguagem foi criada para respirar ambientes distribuídos.</strong> Imagine que uma função dessas pode rodar em um processo completamente diferente, em outro hardware, e uma vez que não podem ter memória compartilhada, é trivial passar mensagens de um lugar pra outro. <strong>As mensagens são só dados primitivos</strong> (ou, no caso do Elixir, são Erlang terms, algo mais poderoso mas explico depois). 👽</p>
+<p>(Se esse papo foi muito complicada para você, permita-se tentar simplificar. Basta olhar por esse lado: você consegue passar a referência de uma instância de classe do Java no servidor para o JavaScript no cliente? Não, há limites físicos impedindo isso. Mas consegue fácil passar um JSON contendo strings e números via protocolos web como HTTP, os dados trafegam serializados, puros e imutáveis. Para Elixir, é como se qualquer função estivesse sempre pronta para ser executada em outro hardware quase igual uma requisição HTTP.)</p>
+<p>Ironicamente, é justamente a imutabilidade por trás de processos que tornou possível criar essa ilusão de mutabilidade do “código Orientado a Objetos” ilustrado.</p>
+<p>A ideia veio do livro Elixir in Action, Third Edition:</p>
+<blockquote>
+<p><strong>Um processo que mantém estado alterável pode ser considerado um tipo de estrutura de dados mutável.</strong> Mas você não deveria abusar de processos para evitar a Programação Funcional.</p>
+</blockquote>
+<p>E foi assim que decidi fazer exatamente o que o livro pediu para evitar. 🥸</p>
+<h2 id="elixir-agents-são-processos-com-estado-interno">Elixir Agents são processos com estado interno</h2>
+<p>O segredo por trás dessa implementação foram os <strong>Agents</strong>, mas <strong>preciso explicar o que é isso antes de mostrar o código</strong> (embora nada te impeça de <em>scrolla</em>r até o fim do texto).</p>
+<p>Um <code>Agent</code> em Elixir é um processo da BEAM capaz de manter um estado interno que é transformado via funções. E esse estado pode ser <strong>substituído</strong> (não alterado). <strong>Modelar problemas com funções puras e dados imutáveis não impede a Elixir de concretamente implementar efeitos colaterais</strong>, pois afinal todo sistema da vida real é um amontoado de ações e consequências fora do sistema.</p>
+<p>O que acontece é que <strong>modelamos as funções para produzirem coisas novas sem fazer mutações na anterior.</strong> No exemplo abaixo, há um módulo com uma função que recebe um <code>map</code> (objeto, dicionário, chave-valor etc.), <strong>uma cópia desse objeto é criada com um novo <code>name</code></strong> e o produto disso é retornado pela função. Assim, o código cliente terá em mãos ambas as coisas e decidirá o que fazer.</p>
+<p><img src="figure-2.png" alt="UserExample.set_name recebe o estado anterior e devolve um novo mapa com o nome atualizado." width="900" height="320" loading="lazy"></p>
+<p>Se você já programou no frontend com React, é a mesma coisa que os hooks de estado atuais, que o antigo Redux, coisas assim: <strong>estado atual combinado com ação produz estado seguinte.</strong> 🤓</p>
+<p>E um <code>Agent</code> se beneficia disso para mudar coisas… sem de fato mudar nada. Todas as <strong>variáveis em Elixir são apenas “etiquetas”</strong>, você pode mudar o nome de variáveis à vontade, mas o dado em que elas apontam são preservados. Então o <code>Agent</code> pode receber uma ação, tirar a etiqueta de “estado atual” do anterior e colocar no produto seguinte. <strong>E isso tudo em outro core de CPU completamente diferente, em paralelo, se assim os <em>BEAM scheduler</em>s julgarem possível.</strong></p>
+<h2 id="no-nosso-experimento-cada-instância-de-classe-era-só-um-beam-process">No nosso experimento, cada “instância de classe” era só um <em>BEAM process</em></h2>
+<p>Contexto dado, agora o nobre leitor está pronto para tentar digerir como implementei minha humilde Orientação a Objetos: 👊</p>
+<p><a href="https://gist.github.com/Mazuh/bf41ef24bb26ae1a2de0296be5ca215b"><img src="figure-3.png" alt="Implementação de Person com Agent e as funções greet, get_name e set_name. Abra o Gist para ler o código." width="1228" height="1064" loading="lazy"></a></p>
+<p><em>O código completo está transcrito num Gist, clique na imagem para abrir.</em></p>
+<p>Observe que:</p>
+<ul>
+<li>A “classe” é na verdade apenas <strong>um módulo chamado <code>Person</code></strong>, um <em>namespace</em>, só um nome bonito antes do pontinho, não é de fato uma estrutura de dados nem contrato, nem guarda atributos por instância, nada.</li>
+<li>O “construtor” é <strong>uma função chamada <code>new</code></strong> que <strong>inicia um processo externo contendo o estado inicial</strong>, através da biblioteca nativa <code>Agent</code>.</li>
+<li>A “instância” resolvida pelo <code>new</code> é <strong>uma estrutura primitiva de chave-valor que contém funções</strong> (os “métodos”). Pois em Elixir <strong>funções são <em>first-class citizens</em></strong>, isto é, são valores que podem ser guardados em variáveis igual um número ou uma string poderiam.</li>
+<li>Cada “método” usa <strong>a biblioteca <code>Agent</code> para enviar mensagens thread-safe de leitura e escrita ao processo externo</strong>. Temos <code>pid</code> como o mesmo conceito que processos do sistema operacional, é o id único do processo, tipo o nome dele.</li>
+</ul>
+<p>Façamos algumas reflexões mais subjetivas sobre o que foi observado.</p>
+<h2 id="funcional-mas-com-pilares-orientados-a-objetos">Funcional, mas com pilares Orientados a Objetos?</h2>
+<p>Como você é atento(a) e com certeza já percebeu, o código é só sabor Orientado a Objetos. <strong>E eu não faria uma abstração desnecessária dessas em ambiente produtivo.</strong> Mas podemos tirar sérias conclusões disso.</p>
+<p>O módulo é apenas uma <strong>abstração</strong> bonita, o que por si só ironicamente concretiza um dos pilares da Orientação a Objetos com esse nome. O código cliente é incapaz de controlar e sequer sabe que existe um <code>Agent</code> com <code>pid</code> por baixo dos panos, o foco está em “o quê” e não “como” executar. O <strong>encapsulamento</strong> reforça isso, quase tudo nesse módulo é privado a ele.</p>
+<p>E eu só não implementei outros pilares porque não quis. 😇</p>
+<p>Se você só programou Orientado a Objetos a vida toda, provavelmente foi ensinado que esses pilares e as classes são a única coisa que garante um código civilizado, organizado, profissional, “limpo”. Foi assim que vários professores me ensinaram por anos também. Isso não é verdade. Código ruim existe em qualquer paradigma ou linguagem, e de mesmo modo os princípios de manutenibilidade podem ser interpretados e aplicados também em qualquer paradigma ou linguagem.</p>
+<h2 id="sobre-o-uso-real-dos-beam-processes">Sobre o uso real dos <em>BEAM processes</em></h2>
+<p><strong>Cada função daquela está potencialmente invocando um código em outro core de CPU, com um esforço mínimo para orquestrar isso.</strong> 🧠 O <code>Agent</code> é só uma das inúmeras formas de simplificar o poder e simplicidade de Elixir para sistemas distribuídos, há outras muito mais robustas.</p>
+<p>E como mencionei bem rápido, <strong>quem controla isso de verdade são os <em>BEAM scheduler</em>s</strong>, resumidamente uma entidade na máquina virtual Erlang que decide onde e quando executar cada pedaço de código. Por padrão, a VM tem um BEAM scheduler para cada core de CPU que dividem as tarefas paralelas entre si, e internamente rodam o código de forma concorrente com escalonamento preemptivo.</p>
+<p>Válido mencionar, que <strong>um <em>BEAM process</em> não é igual a um <em>OS process</em>.</strong> 🔧 O normal é ter dezenas, centenas, milhares de processos BEAM rodando na <em>Erlang VM</em> que é o runtime do Elixir. Cada um é muitíssimo mais leve que um processo convencional do sistema operacional. Isso tudo faz parte do Elixir desde o dia zero, quase todos os detalhes da linguagem foram decididos pensando nesse ambiente e em como isolar e supervisionar seguramente cada um desses múltiplos processos.</p>
+<p>Além disso, diferente da transferência de mensagens entre processos que exige dados perfeitamente primitivos, a Erlang permitirá que suas estruturas mais avançadas sejam usadas, como <em>structs</em>, funções, tuplas, átomos… é bem mais poderoso que um um JSON serializado.</p>
+<h2 id="considerações-finais">Considerações finais</h2>
+<p>De minha experiência como desenvolvedor, eu poderia mencionar muitos atributos de Elixir que gosto muito: <strong>simplicidade</strong>, <strong>estabilidade e previsibilidade</strong>, <strong>robustez nativa</strong>, <strong>flexibilidade</strong>… 💅🏻</p>
+<p>Na prática, quero dizer que, por exemplo, um <code>Agent</code> desses pode facilmente substituir um <code>Redis</code> na sua infraestrutura de node único, por exemplo. 💡 É possível implementar <em>rate limits</em>, <em>load balancing</em>, <em>cache</em>, <em>message broker</em>, <em>background jobs</em>… tudo <strong>só com Elixir</strong> e um banco relacional, <strong>se assim você quiser e o contexto permitir</strong>. Você só precisa anexar serviços externos ao Elixir, implicando em mais custos e complexidade e manutenção à sua arquitetura, <strong>quando realmente houver necessidade</strong> para isso. <strong>É como se a linguagem já viesse com baterias inclusas</strong> para sistemas robustos, há muito mais opções para suas decisões arquiteturais.</p>
+<p>Como nota pessoal. ✏️ Há linguagens que são flexíveis porém nada robustas e complicadas, como JavaScript/TypeScript (calma, é meu segundo ecossistema favorito!), que é forçada a sangrar retrocompatibilidade. Suportando uma miríade de comportamentos esquisitos, e para qualquer vírgula diferente de código precisa de uma biblioteca externa ou serviço na infra. E aí a cada três anos tudo muda porque arbitrariamente a comunidade decidiu que era mais legal que sim.</p>
+<p><strong>Meus elogios à linguagem Elixir não são teoria.</strong> Já vi excelência no uso de Elixir da forma como descrevi desde organizações com duas pessoas programando ali no backend, até centenas. De startups early stage a gigantes industriais. De CRUDs em único node até operações críticas com dependências C/C++ rodando em várias máquinas pelo mundo.</p>
+<p>Portanto, <strong>embora este tenha sido apenas um experimento jocoso, espero que lhe tenha sido provocativo e iluminador</strong> a respeito da BEAM, do Elixir e do Paradigma Funcional.</p>
+    </article>
+    <nav aria-label="Navegação">
+      <a href="../../../../">Início</a>
+      <a href="../../../../articles/">Todos os artigos</a>
+    </nav>
+  </main>
+</body>
+</html>

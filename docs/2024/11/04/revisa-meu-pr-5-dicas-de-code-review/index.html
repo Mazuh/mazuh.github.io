@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>“Revisa meu PR?” 5 dicas de code review · Mazuh</title>
+  <link rel="stylesheet" href="../../../../style.css">
+</head>
+<body>
+  <main class="reading">
+    <nav aria-label="Navegação">
+      <a href="../../../../">Início</a>
+      <a href="../../../../articles/">Todos os artigos</a>
+    </nav>
+    <article>
+      <header>
+        <h1>“Revisa meu PR?” 5 dicas de code review</h1>
+        <p class="byline"><time datetime="2024-11-04">4 de novembro de 2024</time> · Português</p>
+      </header>
+<p>Uma prática bem comum de times de desenvolvimento é a <strong>revisão de código</strong>. Compartilharei <strong>alguns princípios</strong> que mais me foram úteis na carreira para prover suavidade, pragmatismo e utilidade a esse momento, tornando-o até gostoso. 😀</p>
+<p>O contexto específico aqui é revisão via <em>Pull Requests</em> no GitHub em repositório de código fechado. E nada escrito aqui é regra, todos os princípios exigem que as pessoas do time leiam o momento e decidam o que fazer.</p>
+<hr />
+<h2 id="o-objetivo-de-um-pull-request-é-que-colegas-tomem-ciência-e-concordem-com-a-alteração">1. O objetivo de um pull request é que colegas tomem ciência e concordem com a alteração</h2>
+<p><img src="figure-1.jpg" alt="" width="1024" height="1024" loading="lazy"></p>
+<h3 id="por-quê">Por quê? 🤔</h3>
+<p>Enquanto revisor(a), sua bússola deve estar apontada para <strong>entender as novidades</strong> que estão entrando no código e <strong>ajudar</strong> colegas a pensar em detalhes despercebidos. Perceba a palavra “ajudar”, ou seja, não se trata sobre se esforçar em achar defeitos, nem mostrar que você sabe mais, muito menos forçar o código a parecer como se tivesse sido escrito por você.</p>
+<p>Em segundo plano, a ideia também é de aprender “truques novos” — especialmente as pessoas menos experientes. Ler código dos outros é uma ótima forma de também aprender a programar melhor.</p>
+<h3 id="mas-quando">Mas quando? 🕰️</h3>
+<p><strong>Reserve horas</strong> específicas do dia para <em>code review</em>. É <strong>parte da rotina</strong>, tanto quanto almoçar ou fazer uma reunião diária. Guarde momentos para proativamente ir atrás de revisar o código de seus pares.</p>
+<p>Uma menção honrosa aqui, é que há times que nunca fazem explicitamente esse passo de <em>code review</em>, pois trocam por sessões de <em>pair programming</em>. Se você parar pra pensar, fazer <em>pair</em> cumpre todos os objetivos acima implicitamente, aí o PR vira tipo um organizador de <em>commits</em> pra passar o olho rápido e facilitar a leitura ao mesclar na <em>main branch</em>, com bem menos formalidade.</p>
+<h3 id="o-que-evitar">O que evitar 🚫</h3>
+<p>Infelizmente, há casos em que as pessoas encarregadas da revisão tratam como uma tarefa “extra” a ser feita “se der tempo”. Isso costuma ser reflexo de uma <strong>cultura de engenharia</strong> mais individualista, em que a gestão direta falha em focar nos resultados do time e presta atenção apenas se todos estão ocupados digitando algo. <strong>Tarefa em revisão não é tarefa feita</strong>, falta chegar aos usuários ainda.</p>
+<p>Um outro problema ainda pior, é <strong>despertar a Síndrome de Pequeno Poder</strong> para “avaliar” e “educar” colegas à força em tom professoral. É o(a) revisor(a) tentando re-programar o código à própria imagem via comentários. Isso apenas atrapalha, lembre que o motivo pelo qual o código tá sendo feito é pra resolver um problema, não é uma obra de arte para ser lapidada até parecer bonita. A posição de revisor(a) é de entender e tentar ajudar, não sequestrar para si o PR.</p>
+<p><strong>Abrir PRs (assim como revisar) deve ser uma tarefa (quase) diária</strong>. As tarefas de um time devem ser organizadas de forma que código possa estar entrando todos os dias, ou algo bem próximo disso. Alguém passar uma ou mais semanas inteiras para abrir um único PR quase que certamente vai resultar em <strong><em>diffs</em> gigantes que ninguém consegue revisar</strong>, às vezes até acumulando muitas pequenas gambiarras. Pior ainda quando um PR grande depende de outro também grande, fica um caos de conflitos e <em>branches</em>.</p>
+<hr />
+<h2 id="não-personifique-um-linter-tenha-objetividade">2. Não personifique um <em>linter</em>, tenha objetividade</h2>
+<p><img src="figure-2.jpg" alt="" width="1024" height="1024" loading="lazy"></p>
+<h3 id="reforçando-a-integração-contínua-ci">Reforçando a integração contínua (CI) 🤖</h3>
+<p>Este princípio já é muito falado pelo povo, mas é sempre bom reforçar. Toda linguagem hoje em dia tem alguma tecnologia que analisa o código pelo texto escrito e força a maioria de práticas comuns, os <em>linters</em> e <em>code formatters</em>. Faça questão de instalar essas coisas em seu repositório (<strong>automatizando</strong> cada PR via GitHub Actions) ou até no editor (como extensões de VS Code) para evitar discussões sobre sexo dos anjos <strong>distraindo</strong> o time.</p>
+<p>Veja. Se os comentários durante suas <em>code reviews</em> estão muito parecidos com <em>code linting</em>, considere um mau sinal. Porque <strong>a atenção humana</strong> é um <strong>recurso</strong> limitado e frágil. Um time que se debruça sobre uma linha de código para discutir trivialidades de como ela deveria estar mais bonita, muito possivelmente está deixando passar despercebido um problema grave numa linha logo abaixo dela.</p>
+<p>Naturalmente, isso não é desculpa para ignorar completamente questões de legibilidade e manutenibilidade. Apenas evite de “texto bonito” virar o foco da revisão.</p>
+<h3 id="linha-tênue-entre-objetividade-e-subjetividade">Linha tênue entre objetividade e subjetividade 💅🏽</h3>
+<p>Por outro lado, também não precisa de ter medo de tecer revisões só porque você ficou em dúvida demais se elas eram besteira da sua cabeça ou de fato problema de legibilidade. Como, por exemplo, adotar mais <em>early returns</em> ao invés de <em>if-else</em> em códigos procedurais.</p>
+<p>Nestes casos, onde a linha é tênue, <strong>relembre que a função da revisão é ajudar e não sequestrar a autoria do PR</strong>. Isso quer dizer que a própria pessoa que escreveu o código em primeiro lugar pode e deve decidir se aquilo é “besteira” ou não.</p>
+<p>Exemplo mais concreto? Imagine 2 comentários em um único PR, ambos sobre <em>early return</em>, mas o primeiro comentário é pra simplificar 1 <em>if-else</em> enquanto o segundo é sobre 8 <em>if-else-if</em> aninhados, assim sendo basta dizer: “ei, meu primeiro comentário talvez não faça tanta diferença, mas eu insistiria que você ponderasse melhor a sugestão do segundo comentário”. Perceba que o mesmo tópico ao mesmo tempo teve tanto peso trivial quanto peso de maior importância para legibilidade, <strong>ninguém precisou decidir de forma definitiva</strong> se <em>early return</em> é bom ou não, ninguém ficou com medo de falar nada, cada caso é um caso, e a palavra final fica com quem é responsável pela tarefa. Pronto. É o famoso “depende”, mas mais otimizado.</p>
+<p>Em times que participei, um hábito legal que aprendi foi de incluir em alguns comentários o emoji de 💅 indicando que aquilo é algo que talvez só eu dê importância visual. Ou ainda, para times gringos, marcar entre parênteses um “nit” de “nitpicking”, uma expressão popular usada para apontar uma crítica sem grande importância. Isso contextualiza bastante cada comentário, permitindo a troca de pontos de vista mas ainda evitando bloquear tarefas sem motivo.</p>
+<p>Em resumo, subjetividade é importante para nos sentirmos bem mantendo um código e não é para ser ignorada, apenas controlada por pragmatismo.</p>
+<hr />
+<h2 id="momento-de-qa-no-code-review">3. Momento de QA no <em>code review</em>?</h2>
+<p><img src="figure-3.jpg" alt="" width="1024" height="1024" loading="lazy"></p>
+<h3 id="bom-não-se-busca-por-bugs-em-prs">Bom… não se busca por <em>bugs</em> em PRs 🤐</h3>
+<p>Calma, calma. É óbvio que se você perceber algo estranho é só apontar. Mas este apenas não é (ou não deveria ser) o foco. Isso porque <strong>humano não compila código</strong>.</p>
+<p>Não adianta se forçar a querer interpretar todo código na sua cabeça. Quer saber se algo produz a saída que você espera? Sugira um <strong>teste automatizado</strong>, a CI vai rodar e responder sua pergunta de forma mil vezes mais confiável e perene.</p>
+<p>“Ah, mas tal <em>corner case</em> parece muito importante aqui”, ótimo, sugira um teste específico a respeito.</p>
+<p>Às vezes é difícil escrever teste unitário ali por qualquer motivo (tipo simular <em>race conditions</em>). Ainda assim peça que a pessoa atribuída ao <em>pull request</em> pelo menos encontre meios de forçar a situação manualmente ou, em último caso, de explicar verbalmente medidas tomadas para descartar aquela preocupação. Relembre que um dos objetivos da revisão é apenas tomar ciência, então a conclusão pode ser apenas assumir um débito técnico consciente em prol de velocidade: “não sei se isso é um problema mesmo, então seguiremos em frente e observaremos se determinado sintoma surge em produção”, aí é vida que segue.</p>
+<p>E para times sem testes automatizados ou sem integração contínua? Então de fato não tem o que fazer, sua gestão (literalmente) pagará o preço contratando mais pessoas testadoras para compensar. Neste cenário, pode ser uma boa ter pessoas de QA baixando o código do PR e testando manualmente — o que, na minha opinião, cria um gargalo um pouco chato.</p>
+<h3 id="mas-sempre-tem-muito-bug-entrando">Mas sempre tem muito bug entrando 💀</h3>
+<p>Se você já tem certeza de que todo PR tem bug, então evite ser forçado a enxugar gelo para sempre: tem <strong>problema maior de processo aí</strong>. Descubra e resolva. Talvez é a <strong>cultura</strong> do time promovendo a <strong>falta de autonomia e/ou responsabilidade</strong> das pessoas, ou <strong>falha de gestão técnica</strong> em promover boas práticas como testes, ambiente de homologação, bom DevOps etc. Este é um tópico que para ser expandido merece uma publicação inteira à parte, mas ficam meus dois centavos.</p>
+<hr />
+<h2 id="sua-tarefa-não-precisa-ser-1-um-pull-request">4. Sua tarefa não precisa ser 1 (um) pull request</h2>
+<p><img src="figure-4.jpg" alt="" width="1024" height="1024" loading="lazy"></p>
+<h3 id="abra-até-15-prs-se-for-necessário">Abra até 15 PRs se for necessário 😎</h3>
+<p>Supondo que seu time controla algum kanban de tarefas, lá vai ter um card/ticket/tarefa. E por alguma razão surgiu a alucinação coletiva (talvez pelo <em>git flow</em>?) de que cada PR deveria estar ligado unicamente a uma tarefa, 1 pra 1.</p>
+<p>Não precisa. De verdade. Tu pode (ou deveria poder) quebrar seus PRs em vários.</p>
+<p>Imagine que sua tarefa é “gerar relatório de vendas”, você passou o dia inteiro preparando a <em>query</em> no banco de dados que gera isso. Abra um PR ao fim só com isso, descreva ao time as dificuldades, talvez discutam armadilhas, testes, otimizações ou outra qualquer preocupação específica. Isso é progresso! E seu time vai revisar com <strong>atenção focada</strong> àquilo. No dia seguinte, você abre outro PR usando essa <em>query</em> no pra responder um endpoint HTTP ou algo assim. Seus dois PRs fazem parte da tarefa original “gerar relatório de vendas”, os stakeholders não deveriam ter interesse de saber se você precisou de 1, 2 ou até 15 PRs pra alcançar esse resultado, isso é detalhe de implementação.</p>
+<p>“Mas minha tarefa vai estar no kanban como ‘em revisão’ desde o primeiro PR?” Sim, eu sei, é bem normal ter um kanban de desenvolvimento com essa coluna… mas honestamente tanto faz como você resolve isso. Desde que todas as pessoas estejam cientes. <strong>Entorte seus processos e ferramentas à forma como o time trabalha, não deixe que o contrário aconteça.</strong> Você pode, por exemplo, criar subtarefas, que podem ser desde uma simples checklist na descrição da tarefa ou algo mais enfeitado como o Jira que permite cada subtarefa ser um “subticket” com status diferente.</p>
+<h3 id="separe-refatoração-de-alteração">Separe refatoração de alteração 🙅</h3>
+<p>Um <strong>código refatorado terá seu código diferente porém resultado idêntico</strong>, o objetivo é melhorar a manutenibilidade. Já uma <strong>“alteração” implica em resultados diferentes</strong>, ou seja, ela resolve um bug, adiciona uma nova funcionalidade, muda interfaces públicas, coisas assim. Separar refatoração de alteração em PRs diferentes ajuda quem tá revisando a entender quais são seus objetivos ali. Se o objetivo de um PR é exclusivamente melhorar legibilidade, comentários de “perfumaria” talvez tenham um peso maior, por exemplo.</p>
+<h3 id="a-branch-que-depende-da-branch-que-depende-da">A branch que depende da branch que depende da… 🤪</h3>
+<p>Abrindo vários PRs, você pode se ver na situação de ter uma <em>branch</em> dependendo de outra que depende de outra e assim por diante. Se o <strong>time revisa com a frequência adequada, isso não acontece</strong>.</p>
+<p>Isso é problema de <em>branches</em> envelhecidas, basta aumentar a frequência em que PRs são abertos e/ou ampliar a rotina de revisão.</p>
+<p>O que não pode acontecer é manter uma árvore super complexa de <em>branchs</em>, tendo que fazer <em>rebases</em> e <em>merges</em> pra sincronizar tudo a cada minuto. Particularmente, no máximo eu chego a dois níveis de <em>branchs</em> privadas a partir de alguma pública, e mesmo assim é bem raro, só uma branch a partir da pública já devia servir.</p>
+<hr />
+<h2 id="terminou-o-code-review-dê-a-conclusão">5. Terminou o <em>code review</em>: dê a conclusão</h2>
+<p>Depois de escrever N comentários específicos em um PR, seja <strong>pragmático(a)</strong> e <strong>direto(a)</strong> sobre <strong>sua expectativa</strong> com um <strong>comentário geral</strong>.</p>
+<p><img src="figure-5.png" alt="Formulário de revisão no GitHub com a opção Comment selecionada e as alternativas Approve e Request changes." width="673" height="592" loading="lazy"></p>
+<p>Em termos práticos, usando as opções do GitHub, o que <strong>eu pessoalmente tenho de convenção é</strong>:</p>
+<ul>
+<li>✅ <strong>ao aprovar</strong>, significa que mesmo que haja algum comentário específico, a pessoa responsável pode ignorar tranquilamente, pois não espero voltar aqui para re-revisar;</li>
+<li>💬 <strong>ao apenas comentar</strong> é porque eu ficaria feliz de ver o que sugeri ser resolvido ou respondido, mas não ao ponto de insistir nem argumentar de volta, talvez eu nem volte para re-revisar; e</li>
+<li>⛔️ <strong>ao solicitar alterações</strong> considero importantíssimo o que deixei dito, e desejo voltar para re-revisar para ver no mínimo um consenso ou boa resposta, isto aqui bloqueia as pessoas e uso com parcimônia.</li>
+</ul>
+<p>No comentário geral, junto da “conclusão do GitHub”, também deixo claro se algum dos meus questionamentos em particular é mais digno de atenção que os outros, para deixar ainda mais transparente o que é preocupação real. Relembrando que o objetivo de revisar um PR é entender e ajudar o(a) autor(a).</p>
+<p>Tudo isso é com o objetivo de não “atrasar” a vida de ninguém por <em>nitpicking</em>, mas ao mesmo tempo continuar estimulando uma cultura de troca de opiniões sem medo de pisar em ovos. 🙂</p>
+<p><strong>Uma dica final</strong> bem fácil ao revisar código é sempre pensar: se eu fosse tirar dinheiro da minha carteira para pagar a hora daquela pessoa lendo/aplicando a revisão, eu pagaria pelo que eu mesmo estou questionando/sugerindo? Essa alegoria é bem próxima da realidade, e inclusive uso ela para decidir se marco ou não reuniões!</p>
+    </article>
+    <nav aria-label="Navegação">
+      <a href="../../../../">Início</a>
+      <a href="../../../../articles/">Todos os artigos</a>
+    </nav>
+  </main>
+</body>
+</html>

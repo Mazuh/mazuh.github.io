@@ -2,7 +2,7 @@
 
 Build a personal home for Marcell (Mazuh) where visitors can discover his independent software, technical articles and interests beyond engineering.
 
-**Current position** — 04. Beyond software is complete and approved. Next up is 05. Technical writing, awaiting Marcell’s instruction to begin. Marcell will configure email forwarding for `info@mazuh.com`.
+**Current position** — 05. Technical writing is complete and approved. Next up is 06. Writing and publishing, awaiting Marcell’s instruction to begin. Marcell will configure email forwarding for `info@mazuh.com`.
 
 Deliverable checkboxes track finished work. Milestone checkboxes also require acceptance and Marcell's approval. Follow [AGENTS.md](AGENTS.md) for each iteration.
 
@@ -10,7 +10,7 @@ Deliverable checkboxes track finished work. Milestone checkboxes also require ac
 - [x] 02. About me
 - [x] 03. My projects
 - [x] 04. Beyond software
-- [ ] 05. Technical writing
+- [x] 05. Technical writing
 - [ ] 06. Writing and publishing
 - [ ] 07. Visual identity and refinement
 - [ ] 08. Sharing and discoverability
@@ -63,13 +63,14 @@ Introduce Marcell's personal reflections, literary criticism, book reviews and e
 
 ## 05. Technical writing
 
-Help readers discover and enjoy technical articles. Start with one real article supplied or approved by Marcell. He handles WordPress migration himself.
+Help readers discover and enjoy technical articles. Marcell selected “Problema da mochila” for the homepage and approved a one-time conversion of all five public WordPress posts. Keep their dated URLs and use Markdown in `articles/` for future writing.
 
-- [ ] Select the first article with Marcell and feature a curated selection on the homepage.
-- [ ] Create a dedicated archive and individual article pages.
-- [ ] Support English and Portuguese with visible language indicators, correct HTML language attributes and publication dates.
-- [ ] Set readable long-form typography and style code blocks, images, quotations, lists and tables.
-- [ ] Connect articles, archive and homepage with simple navigation.
+- [x] Select the first article with Marcell and feature a curated selection on the homepage.
+- [x] Create a dedicated archive.
+- [x] Convert all five approved articles to Markdown and serve their HTML pages and embedded images locally.
+- [x] Support English and Portuguese with visible language indicators, correct HTML language attributes and publication dates.
+- [x] Set readable long-form typography and style code blocks, images, quotations, lists and tables.
+- [x] Connect articles, archive and homepage with simple navigation.
 
 **Acceptance** — Readers can choose an article by topic, language and date, read it comfortably on a phone or desktop without page-wide horizontal scrolling, then return to the archive or home.
 
