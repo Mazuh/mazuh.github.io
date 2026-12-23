@@ -2,7 +2,7 @@
 
 Build a personal home for Marcell (Mazuh) where visitors can discover his independent software, technical articles and interests beyond engineering.
 
-**Current position** — Marcell approved the implementation of step 10. Verify the first GitHub Actions run after pushing. Marcell will test on a mobile browser with a screen reader for step 09 later. Marcell will configure email forwarding for `info@mazuh.com`.
+**Current position** — Step 10 is complete. Step 09 remains open for Marcell’s mobile browser and screen reader review. Marcell will configure email forwarding for `info@mazuh.com`.
 
 Deliverable checkboxes track finished work. Milestone checkboxes also require acceptance and Marcell's approval. Follow [AGENTS.md](AGENTS.md) for each iteration.
 
@@ -15,7 +15,7 @@ Deliverable checkboxes track finished work. Milestone checkboxes also require ac
 - [x] 07. Visual identity and refinement
 - [x] 08. Sharing and discoverability
 - [ ] 09. Accessibility and final polish
-- [ ] 10. Automated checks
+- [x] 10. Automated checks
 
 ## 01. Hello World
 
@@ -143,6 +143,6 @@ Give Marcell one command to catch regressions across the whole site before publi
 - [x] Run the same command in one GitHub Actions workflow on pushes and pull requests. Account for the build’s use of macOS `sips` and use a consistent Pandoc version.
 - [x] Document the command in [INSTRUCTIONS.md](INSTRUCTIONS.md) and verify that failures identify the affected file and the problem.
 
-Local verification used the same Pandoc 3.9 archive as CI. Confirm the first GitHub Actions run after pushing.
+Local checks and the [first GitHub Actions run](https://github.com/Mazuh/mazuh.github.io/actions/runs/51373977172) passed with Pandoc 3.9.
 
 **Acceptance** — A clean checkout passes locally and on GitHub. A stale article, broken local link or missing description fails the check with a useful message. Running the checks leaves source and published files untouched.
