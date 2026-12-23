@@ -2,7 +2,7 @@
 
 Build a personal home for Marcell (Mazuh) where visitors can discover his independent software, technical articles and interests beyond engineering.
 
-**Current position** — 06. Writing and publishing is complete and approved. Next up is 07. Visual identity and refinement, awaiting Marcell’s instruction to begin. Marcell will configure email forwarding for `info@mazuh.com`.
+**Current position** — 07. Visual identity and refinement is complete and approved. Next up is 08. Sharing and discoverability, awaiting Marcell’s instruction to begin. Marcell will configure email forwarding for `info@mazuh.com`.
 
 Deliverable checkboxes track finished work. Milestone checkboxes also require acceptance and Marcell's approval. Follow [AGENTS.md](AGENTS.md) for each iteration.
 
@@ -12,7 +12,7 @@ Deliverable checkboxes track finished work. Milestone checkboxes also require ac
 - [x] 04. Beyond software
 - [x] 05. Technical writing
 - [x] 06. Writing and publishing
-- [ ] 07. Visual identity and refinement
+- [x] 07. Visual identity and refinement
 - [ ] 08. Sharing and discoverability
 - [ ] 09. Accessibility and final polish
 
@@ -88,13 +88,13 @@ Let Marcell publish a technical article from one Markdown source through a simpl
 
 ## 07. Visual identity and refinement
 
-Use the real content to refine the site's distinctive, minimalist dark identity.
+Marcell chose Index for the technical site, with numbered sections, monospace labels and side-by-side project names and descriptions on wider screens.
 
-- [ ] Compare visual alternatives with Marcell using actual pages and gather feedback before choosing a direction.
-- [ ] Refine typography, color, spacing, proportions, layout and hierarchy.
-- [ ] Clarify links and interactive states.
-- [ ] Refine project presentation and long-form reading.
-- [ ] Check consistency across pages on mobile, tablet and desktop.
+- [x] Compare visual alternatives with Marcell using actual pages and gather feedback before choosing a direction.
+- [x] Refine typography, color, spacing, proportions, layout and hierarchy.
+- [x] Clarify links and interactive states.
+- [x] Refine project presentation and long-form reading.
+- [x] Check consistency across pages on mobile, tablet and desktop.
 
 **Acceptance** — Marcell has compared and approved the direction. Visitors can scan projects, identify links and comfortably read articles across screen sizes, with a consistent visual identity throughout.
 
