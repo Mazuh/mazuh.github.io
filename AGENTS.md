@@ -37,6 +37,9 @@ Use specialized subagents for substantial independent exploration, research, des
 
 ## Progress and Git
 
+- Run read-only checks such as `grep`, `git status` and `git diff` in the sandbox, separately from commands that need elevated access.
+- Read the absolute repository root with `git rev-parse --show-toplevel`. Use that literal path in separate `git -C <root> add -- <paths>` and `git -C <root> commit -m "<message>"` commands to match this checkout’s local rules in `.codex/rules/git.rules`. Stage explicit paths, check the staged diff before committing and keep approvals project-local.
+- Require explicit authorization for destructive operations and system changes.
 - Treat `ROADMAP.md` as the source of truth for progress. Check finished deliverables as agreed tasks are completed. Keep unfinished work unchecked. Record relevant decisions and update the current milestone. Check a milestone only after all acceptance criteria are met and Marcell approves.
 - Keep enduring conventions here, human instructions in the README and completed changes in Git history. At milestone close, ensure a fresh conversation can continue from the repository alone. Omit temporary discussions and rejected drafts.
 - Once approved, commit without asking again. Prefer one cohesive commit per approved milestone, splitting when useful. Always include corresponding roadmap updates in the same commit as the work. Verify the diff and checklist agree.
