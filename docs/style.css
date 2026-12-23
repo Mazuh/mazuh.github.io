@@ -154,6 +154,7 @@ section p {
 
 .projects a::after {
   content: " ↗";
+  content: " ↗" / "";
   font: normal 0.85em var(--mono);
 }
 
@@ -258,6 +259,10 @@ article figure {
   margin: 1.5em 0;
 }
 
+article a:has(> img) {
+  display: block;
+}
+
 article img {
   display: block;
   max-width: 100%;
@@ -271,7 +276,7 @@ article code {
 }
 
 article pre {
-  overflow-x: auto;
+  white-space: pre-wrap;
   padding: 1rem;
   background: #171821;
   border: 1px solid var(--surface);

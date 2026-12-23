@@ -18,7 +18,7 @@ Use this mode only on trusted networks. It listens on all IPv4 interfaces, so an
 
 If neither address works, check that the Mac is awake, the firewall allows incoming connections to Python, and the Wi-Fi network allows devices to communicate. Guest networks often isolate devices.
 
-For either preview, save your changes and reload the page. Press Ctrl+C in Terminal to stop the server.
+Both commands use port 8000, so stop one preview before starting the other. For either preview, save your changes and reload the page. Press Ctrl+C in Terminal to stop the server.
 
 ## Publish a technical article
 

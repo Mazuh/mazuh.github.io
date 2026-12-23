@@ -6,7 +6,7 @@ description: "Como implementar reduce do zero e usar um acumulador para fazer o 
 
 > O que é esse loop, por que existe, casos de uso, algoritmo interno e como usá-lo para unificar map e filter loops.
 
-Junto das condicionais, as **estruturas de repetição** têm um papel vital na programação. Nosso `reduce` é uma dessas — [também chamada](https://www.quora.com/Is-there-a-difference-between-fold-and-reduce-in-functional-languages) [`fold`](https://www.quora.com/Is-there-a-difference-between-fold-and-reduce-in-functional-languages) [em algumas linguagens com interfaces levemente diferentes](https://www.quora.com/Is-there-a-difference-between-fold-and-reduce-in-functional-languages). Mistificada, julgam-na difícil, complexa, mas [**é apenas um paradigma diferente** de escrever repetições.]{.mark}
+Junto das condicionais, as **estruturas de repetição** têm um papel vital na programação. Nosso `reduce` é uma dessas — [também chamada `fold` em algumas linguagens com interfaces levemente diferentes](https://www.quora.com/Is-there-a-difference-between-fold-and-reduce-in-functional-languages). Mistificada, julgam-na difícil, complexa, mas [**é apenas um paradigma diferente** de escrever repetições.]{.mark}
 
 Essa barreira mental vem de provavelmente terem lhe ensinado que basta aprender “lógica e algoritmos” e que depois tudo em programação seria igual, no máximo mudando as “letras” (sintaxe). Essa “lógica” seria um script com passos ordenados, metáfora de receita de bolo.
 
@@ -178,7 +178,7 @@ function fold(collection, predicate, accumulator) {
 }
 ```
 
-Caso nunca tenha visto esse termo, recursões são um tópico imenso da Matemática Discreta, fácil de aprender e difícil de masterizar. **Simploriamente, uma recursão é apenas uma função que chama a si própria.** Caso não entenda de primeira, tudo bem, mas quando tiver a chance, tenha o [brio](http://youtube.com/watch?v=q_llWwVsZ_U) de compreendê-la. 👩‍💻
+Caso nunca tenha visto esse termo, recursões são um tópico imenso da Matemática Discreta, fácil de aprender e difícil de masterizar. **Simploriamente, uma recursão é apenas uma função que chama a si própria.** Caso não entenda de primeira, tudo bem, mas quando tiver a chance, tenha o brio de compreendê-la. 👩‍💻
 
 Desta vez evitamos a escrita em linha única, mas não há quebra significativa de paradigma declarativo. Isso porque **o corpo de nossa função continua sendo uma série de declarações internas, ao invés de uma rotina de passos**.
 
@@ -190,7 +190,7 @@ Especificamente para o JavaScript (e outras linguagens como Python e até Java),
 
 É um tópico à parte, complicado de explicar, mas resumirei. Atualmente (março de 2020), [não há implementação dos interpretadores](https://node.green/) para otimização de recursão por calda (*Tail Call Optimisation*, TCO), nem outro mecanismo para otimizar recursões. E isso implica em degradação de performance, pois cada vez que a função chama a si própria, essa chamada é empilhada em um espaço “especial” da memória; e essa *stack* (pilha) tem limite; e esse limite excedido é erro de *stack overflow* (estouro da pilha).
 
-Outras linguagens multi-paradigmas não possuem esse problema e implementam a [otimização de recursões, como C++](https://pt.stackoverflow.com/questions/184494/o-que-%C3%A9-uma-recurs%C3%A3o-de-cauda). Linguagens puramente funcionais tendem lidar bem com isso também, como Elixir, [Elm](https://functional-programming-in-elm.netlify.com/recursion/tail-call-elimination.html) e Haskell.
+Outras linguagens multi-paradigmas não possuem esse problema e implementam a [otimização de recursões, como C++](https://pt.stackoverflow.com/questions/184494/o-que-%C3%A9-uma-recurs%C3%A3o-de-cauda). Linguagens puramente funcionais tendem lidar bem com isso também, como Elixir, [Elm](https://functional-programming-in-elm.netlify.app/recursion/tail-call-elimination.html) e Haskell.
 
 ## Considerações finais {#9bbe}
 

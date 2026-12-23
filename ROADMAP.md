@@ -2,7 +2,7 @@
 
 Build a personal home for Marcell (Mazuh) where visitors can discover his independent software, technical articles and interests beyond engineering.
 
-**Current position** — 08. Sharing and discoverability is complete and approved. Next up is 09. Accessibility and final polish, awaiting Marcell’s instruction to begin. Marcell will configure email forwarding for `info@mazuh.com`.
+**Current position** — 09. Accessibility and final polish is in review. Physical iPad Safari and VoiceOver checks and Marcell’s approval are pending. Marcell will configure email forwarding for `info@mazuh.com`.
 
 Deliverable checkboxes track finished work. Milestone checkboxes also require acceptance and Marcell's approval. Follow [AGENTS.md](AGENTS.md) for each iteration.
 
@@ -118,10 +118,14 @@ Skip a sitemap while all seven pages are linked from the homepage or archive. Th
 Review the complete visitor and author experience. Use independent specialist reviews where useful.
 
 - [ ] Check semantic HTML, screen reader navigation and image alternatives.
-- [ ] Verify keyboard navigation, visible focus and color contrast.
+- [x] Verify keyboard navigation, visible focus and color contrast.
 - [ ] Test responsive layouts and browser compatibility, including iPad Safari.
-- [ ] Check for broken links, performance issues and unnecessary complexity.
-- [ ] Follow the developer and publishing documentation and correct gaps.
-- [ ] Fix issues, retest affected flows and document remaining limitations.
+- [x] Check for broken links, performance issues and unnecessary complexity.
+- [x] Follow the developer and publishing documentation and correct gaps.
+- [x] Fix issues, retest affected flows and document remaining limitations.
+
+Chromium and macOS WebKit passed layout checks on all seven pages at 320, 390, 768, 1024 and 1440 pixels. All 19 code examples wrap within their containers. Chromium keyboard and accessibility tree checks covered every link. The README example passed in a temporary copy with Pandoc 3.9.
+
+All local references resolved. Automated external checks were inconclusive for LinkedIn, Quora and two Portuguese Stack Overflow links. On iPad Safari, check the archive list, article navigation, code wrapping and linked images with VoiceOver.
 
 **Acceptance** — Visitors can navigate by keyboard, find projects and read articles across supported browsers and screen sizes. Marcell can resume previewing and publishing from the documentation and has reviewed any remaining limitations.

@@ -83,7 +83,7 @@ const removeFile = async () => {
 };
 ```
 
-![Ilustração de uso das funções criadas acima de ler, escrever e remover. Não é muito necessária para a compreensão do texto.](../docs/2024/03/04/manipulando-arquivos-no-frontend-com-origin-private-file-system-opfs-nativamente/figure-1.png)
+![readJsonFile() retorna null no início, lê o objeto salvo por writeJsonFile() e lança uma DOMException após removeFile().](../docs/2024/03/04/manipulando-arquivos-no-frontend-com-origin-private-file-system-opfs-nativamente/figure-1.png)
 
 Essencialmente **é tudo *async* aí**, pois como o código JS estará numa única thread lidando com coisas de UI, não queremos que I/O de disco trave o comportamento geral da aplicação web — ou seja, não queremos seu React lento porque o disco rígido da pessoa é lento.
 
@@ -114,7 +114,7 @@ const listFilenames = async () => {
 };
 ```
 
-![Ilustração de uso da função criada para listagem. Não é muito necessária para a compreensão do texto.](../docs/2024/03/04/manipulando-arquivos-no-frontend-com-origin-private-file-system-opfs-nativamente/figure-2.png)
+![listFilenames() retorna uma lista com um único arquivo, mazuh.json.](../docs/2024/03/04/manipulando-arquivos-no-frontend-com-origin-private-file-system-opfs-nativamente/figure-2.png)
 
 Pode ser que alguém considere haver muito “karatê” aí nesse código.
 
@@ -142,7 +142,7 @@ E por fim, lembre que há um motivo para dizermos que a **memória RAM é a mem�
 
 Como já deve ter notado, o melhor **caso de uso da OPFS** é algo que **dê um peso enorme ao requisito de ser *offline-first***, ou seja, prioritariamente funcione só com o lado cliente sem guardar dados em servidor externo, a parte online (se houver) sendo algo completamente opcional.
 
-Dito isso, **tudo o que foi explicado aqui foi aplicado** no projeto [**Postmaiden**](https://app.postmaiden.com.br/), uma alternativa ao clássico Postman para testar APIs HTTP. Está sendo construído em público e gerando conteúdos técnicos como este. A ideia é projetar todas as funcionalidades para funcionar sem servidores intermediários, provendo mais “privacidade industrial” para quem constrói e testa esses *endpoints*.
+Dito isso, **tudo o que foi explicado aqui foi aplicado** no projeto **Postmaiden**, uma alternativa ao clássico Postman para testar APIs HTTP. Está sendo construído em público e gerando conteúdos técnicos como este. A ideia é projetar todas as funcionalidades para funcionar sem servidores intermediários, provendo mais “privacidade industrial” para quem constrói e testa esses *endpoints*.
 
 ![Demonstração do Postmaiden funcionando. Há um teste de requisição HTTP para uma API gratuita que gera fatos aleatórios sobre gatos. Mostra um 200 OK, com o corpo "gatos possuem audição supersônica" num JSON, dados básicos de performance indicando que o tempo de resposta foi de 98ms, método GET usado e cabeçalhos. ](../docs/2024/03/04/manipulando-arquivos-no-frontend-com-origin-private-file-system-opfs-nativamente/figure-3.png)
 
