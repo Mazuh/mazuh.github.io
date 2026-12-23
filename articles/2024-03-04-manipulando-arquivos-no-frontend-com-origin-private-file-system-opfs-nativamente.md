@@ -1,6 +1,5 @@
 ---
 title: "Manipulando arquivos no frontend com Origin Private File System (OPFS) nativamente"
-date: 2024-03-04
 lang: pt-BR
 ---
 

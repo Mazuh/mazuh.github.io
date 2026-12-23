@@ -1,6 +1,5 @@
 ---
 title: "“Problema da mochila”: algoritmo para empacotar itens com maior valor sem exceder o peso"
-date: 2024-06-18
 lang: pt-BR
 ---
 

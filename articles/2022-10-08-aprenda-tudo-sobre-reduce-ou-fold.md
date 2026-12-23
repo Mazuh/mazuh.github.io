@@ -1,6 +1,5 @@
 ---
 title: "Aprenda tudo sobre “reduce” (ou “fold”)"
-date: 2022-10-08
 lang: pt-BR
 ---
 

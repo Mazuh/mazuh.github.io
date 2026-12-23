@@ -2,7 +2,7 @@
 
 Build a personal home for Marcell (Mazuh) where visitors can discover his independent software, technical articles and interests beyond engineering.
 
-**Current position** — 05. Technical writing is complete and approved. Next up is 06. Writing and publishing, awaiting Marcell’s instruction to begin. Marcell will configure email forwarding for `info@mazuh.com`.
+**Current position** — 06. Writing and publishing is complete and approved. Next up is 07. Visual identity and refinement, awaiting Marcell’s instruction to begin. Marcell will configure email forwarding for `info@mazuh.com`.
 
 Deliverable checkboxes track finished work. Milestone checkboxes also require acceptance and Marcell's approval. Follow [AGENTS.md](AGENTS.md) for each iteration.
 
@@ -11,7 +11,7 @@ Deliverable checkboxes track finished work. Milestone checkboxes also require ac
 - [x] 03. My projects
 - [x] 04. Beyond software
 - [x] 05. Technical writing
-- [ ] 06. Writing and publishing
+- [x] 06. Writing and publishing
 - [ ] 07. Visual identity and refinement
 - [ ] 08. Sharing and discoverability
 - [ ] 09. Accessibility and final polish
@@ -78,11 +78,11 @@ Help readers discover and enjoy technical articles. Marcell selected “Problema
 
 Let Marcell publish a technical article from one Markdown source through a simple Git workflow.
 
-- [ ] Define minimal article metadata and a reusable HTML template.
-- [ ] Convert Markdown with Pandoc and generate the archive automatically using Make and standard Unix tools.
-- [ ] Keep homepage features manually curated.
-- [ ] Provide simple build and preview commands compatible with `make ipad`.
-- [ ] Document a complete worked example in the README, from writing and previewing to publishing with Git.
+- [x] Use `YYYY-MM-DD-article-name.md` for chronological sorting and the publication date. Keep only the title and language in the Markdown header and use a reusable HTML template.
+- [x] Convert Markdown with Pandoc and generate the archive automatically using Make and standard Unix tools.
+- [x] Keep homepage features manually curated.
+- [x] Provide simple build and preview commands compatible with `make ipad`.
+- [x] Document a complete worked example in the README, from writing and previewing to publishing with Git.
 
 **Acceptance** — Following the example, Marcell can create one Markdown file, preview the article and updated archive on his iPad, and publish through Git without editing generated HTML or changing the featured selection.
 

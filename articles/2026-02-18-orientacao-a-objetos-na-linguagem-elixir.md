@@ -1,6 +1,5 @@
 ---
 title: "Orientação a Objetos na linguagem Elixir?!"
-date: 2026-02-18
 lang: pt-BR
 ---
 

@@ -1,4 +1,4 @@
-.PHONY: serve ipad
+.PHONY: serve ipad build
 
 serve:
 	@python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
@@ -15,3 +15,6 @@ ipad:
 	echo; \
 	echo "Press Ctrl+C to stop."
 	@python3 -m http.server 8000 --bind 0.0.0.0 --directory docs
+
+build:
+	@python3 build.py

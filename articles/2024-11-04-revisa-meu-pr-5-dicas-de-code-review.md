@@ -1,6 +1,5 @@
 ---
 title: "“Revisa meu PR?” 5 dicas de code review"
-date: 2024-11-04
 lang: pt-BR
 ---
 
