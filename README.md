@@ -32,6 +32,7 @@ From the repository root, create `articles/2026-12-23-checking-a-diff.md` with t
 ---
 title: "Checking a diff before committing"
 lang: en
+description: "Use git diff --cached to review exactly what Git will include in your next commit."
 ---
 
 What will the next commit contain?
@@ -43,6 +44,7 @@ Run `git diff --cached` to see the lines you staged.
 
 - Write a plain-text title in double quotes. Escape any double quotes inside it as `\"`. Start sections at `##` because the template supplies the main heading.
 - Set `lang` to `en` or `pt-BR`. The archive lists the newest dates first. Every Markdown file in `articles/` is included, even with a future date. Keep drafts elsewhere.
+- Write an optional double-quoted `description` in the article’s language for search results and shared links. Without it, the build uses the first nonempty paragraph, shortened to 160 characters. Check the generated description if the article starts with a quotation or an image.
 - Name the file `YYYY-MM-DD-article-name.md` so sorting by name puts articles in chronological order. The build reads the publication date from the filename. Use lowercase letters, digits and single hyphens after the date. Keep the filename stable after publishing because it determines the URL. Renaming or deleting a source leaves the old page on disk for you to review.
 - For an optional image, put the file beside the generated page after the first build. For example, use `![Staged changes in the terminal](../docs/2026/12/23/checking-a-diff/diff.png)` and rebuild.
 

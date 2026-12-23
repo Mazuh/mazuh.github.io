@@ -5,8 +5,9 @@ import re
 import shutil
 import subprocess
 from datetime import date
-from html import escape
+from html import escape, unescape
 from pathlib import Path
+from textwrap import shorten
 
 DOCS = Path("docs")
 MONTHS = "January February March April May June July August September October November December".split()
@@ -21,15 +22,30 @@ def metadata(source):
     slug = match[2]
     header, separator, body = source.read_text(encoding="utf-8").partition("\n---\n")
     lines = header.splitlines()
-    if not separator or lines[:1] != ["---"] or len(lines) != 3 or not body.strip():
-        raise ValueError("expected a two-line header between --- lines and an article body")
+    if not separator or lines[:1] != ["---"] or not body.strip():
+        raise ValueError("expected a header between --- lines and an article body")
     fields = dict(line.split(": ", 1) for line in lines[1:])
+    if len(fields) != len(lines) - 1:
+        raise ValueError("duplicate header field")
+    description = fields.pop("description", None)
     if fields.keys() != {"title", "lang"} or fields["lang"] not in ("en", "pt-BR"):
         raise ValueError("expected title and lang (en or pt-BR)")
     title = json.loads(fields["title"])
     if not isinstance(title, str) or not title.strip():
         raise ValueError("expected a nonempty double-quoted title")
-    return day, slug, fields["lang"], escape(title), body
+    if description is not None:
+        description = json.loads(description)
+        if not isinstance(description, str) or not description.strip():
+            raise ValueError("expected a nonempty double-quoted description")
+    return day, slug, fields["lang"], escape(title), description, body
+
+
+def excerpt(body):
+    for paragraph in re.findall(r"<p>(.*?)</p>", body, re.DOTALL):
+        text = unescape(re.sub(r"<[^>]+>", "", paragraph)).strip()
+        if text:
+            return shorten(text, width=160, placeholder="…")
+    raise ValueError("provide a description for an article without prose")
 
 
 def render(markdown, folder):
@@ -66,10 +82,11 @@ def build():
     entries = []
     for source in sorted(Path("articles").glob("*.md")):
         try:
-            day, slug, lang, title, markdown = metadata(source)
+            day, slug, lang, title, description, markdown = metadata(source)
             path = day.isoformat().replace("-", "/") + "/" + slug
             folder = DOCS / path
             body = render(markdown, folder)
+            description = description or excerpt(body)
         except (ValueError, OSError, subprocess.CalledProcessError) as error:
             raise SystemExit(f"{source}: {error}") from error
 
@@ -78,6 +95,9 @@ def build():
         portuguese = f"{day.day} de {MESES[day.month - 1]} de {day.year}"
         pages[folder / "index.html"] = article.format(
             lang=lang, title=title, date=day, body=body,
+            path=path, description=escape(description),
+            locale="pt_BR" if pt else "en_US",
+            image_alt="Letras M e S sobrepostas dentro de um círculo segmentado" if pt else "Overlapping M and S inside a segmented circle",
             display_date=portuguese if pt else english,
             language="Português" if pt else "English",
             navigation="Navegação" if pt else "Site",

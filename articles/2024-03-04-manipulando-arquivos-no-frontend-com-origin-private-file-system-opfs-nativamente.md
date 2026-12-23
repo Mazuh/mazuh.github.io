@@ -1,6 +1,7 @@
 ---
 title: "Manipulando arquivos no frontend com Origin Private File System (OPFS) nativamente"
 lang: pt-BR
+description: "Como criar pastas, gravar arquivos e listar o conteúdo de um diretório no navegador com a OPFS. O que muda em relação ao LocalStorage e ao IndexedDB?"
 ---
 
 ## O que é a OPFS? Por que existe?

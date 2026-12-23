@@ -2,7 +2,7 @@
 
 Build a personal home for Marcell (Mazuh) where visitors can discover his independent software, technical articles and interests beyond engineering.
 
-**Current position** — 07. Visual identity and refinement is complete and approved. Next up is 08. Sharing and discoverability, awaiting Marcell’s instruction to begin. Marcell will configure email forwarding for `info@mazuh.com`.
+**Current position** — 08. Sharing and discoverability is complete and approved. Next up is 09. Accessibility and final polish, awaiting Marcell’s instruction to begin. Marcell will configure email forwarding for `info@mazuh.com`.
 
 Deliverable checkboxes track finished work. Milestone checkboxes also require acceptance and Marcell's approval. Follow [AGENTS.md](AGENTS.md) for each iteration.
 
@@ -13,7 +13,7 @@ Deliverable checkboxes track finished work. Milestone checkboxes also require ac
 - [x] 05. Technical writing
 - [x] 06. Writing and publishing
 - [x] 07. Visual identity and refinement
-- [ ] 08. Sharing and discoverability
+- [x] 08. Sharing and discoverability
 - [ ] 09. Accessibility and final polish
 
 ## 01. Hello World
@@ -102,10 +102,14 @@ Marcell chose Index for the technical site, with numbered sections, monospace la
 
 Help people recognize pages in search results and shared links.
 
-- [ ] Write meaningful titles and meta descriptions and add a favicon.
-- [ ] Add Open Graph and appropriate article metadata.
-- [ ] Check social previews for the homepage and an article.
-- [ ] Assess whether a sitemap and `robots.txt` would help. Add them where useful.
+- [x] Write meaningful titles and meta descriptions and add a favicon.
+- [x] Add Open Graph and appropriate article metadata.
+- [x] Check local social previews for the homepage and an article.
+- [x] Assess whether a sitemap and `robots.txt` would help. Add them where useful.
+
+Keep the existing page titles. Reuse the original WordPress MS logo for the favicon, Apple touch icon and sharing thumbnail. Give each page its own description. Articles can supply a description in Markdown or use the opening paragraph. Verify live social cards after deployment.
+
+Skip a sitemap while all seven pages are linked from the homepage or archive. There are no crawler restrictions to put in `robots.txt`.
 
 **Acceptance** — Visitors can distinguish the site and individual articles by their titles and descriptions. Shared previews accurately identify the linked page, and the favicon is recognizable in a browser tab.
 

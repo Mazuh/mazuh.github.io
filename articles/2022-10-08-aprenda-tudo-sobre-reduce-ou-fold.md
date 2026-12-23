@@ -1,6 +1,7 @@
 ---
 title: "Aprenda tudo sobre “reduce” (ou “fold”)"
 lang: pt-BR
+description: "Como implementar reduce do zero e usar um acumulador para fazer o trabalho de map e filter em um só loop."
 ---
 
 > O que é esse loop, por que existe, casos de uso, algoritmo interno e como usá-lo para unificar map e filter loops.

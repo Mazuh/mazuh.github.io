@@ -1,6 +1,7 @@
 ---
 title: "“Revisa meu PR?” 5 dicas de code review"
 lang: pt-BR
+description: "O que vale a pena comentar num pull request? Cinco dicas para revisar código no GitHub, do objetivo da mudança à conclusão da revisão."
 ---
 
 Uma prática bem comum de times de desenvolvimento é a **revisão de código**. Compartilharei **alguns princípios** que mais me foram úteis na carreira para prover suavidade, pragmatismo e utilidade a esse momento, tornando-o até gostoso. 😀
