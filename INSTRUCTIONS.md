@@ -20,6 +20,21 @@ If neither address works, check that the computer running the server is awake, t
 
 Both commands use port 8000, so stop one preview before starting the other. For either preview, save your changes and reload the page. Press Ctrl+C in Terminal to stop the server.
 
+## Launch checklist
+
+### On the network preview
+
+- [ ] Open the homepage on a phone or tablet. Follow **All articles** to **Problema da mochila**. Rotate the screen and zoom in. Check that the code and diagrams fit without scrolling the page sideways.
+- [ ] Turn on VoiceOver or TalkBack. Navigate by heading and link. Confirm that the archive reads as a list, the article title and linked diagram make sense aloud, and **Todos os artigos** and **Início** take you back.
+- [ ] Check that [LinkedIn](https://www.linkedin.com/in/mazuh/) opens the right profile.
+- [x] In the 2022 article *Aprenda tudo sobre “reduce” (ou “fold”)*, follow “também chamada fold” in the opening paragraph. It should open [a Quora question about fold and reduce](https://www.quora.com/Is-there-a-difference-between-fold-and-reduce-in-functional-languages).
+
+### Email and live site
+
+- [ ] Once forwarding is set up, send a test from a different account to `info@mazuh.com`. Confirm it reaches the intended inbox.
+- [ ] After deployment, open [mazuh.com](https://mazuh.com/) and [the archive](https://mazuh.com/articles/). Confirm the new homepage, favicon and dated article links work.
+- [ ] Paste the [homepage](https://mazuh.com/) and [Problema da mochila](https://mazuh.com/2024/06/18/problema-da-mochila-algoritmo-para-empacotar-itens-com-maior-valor-sem-exceder-o-peso/) URLs into separate message drafts. Check that each preview shows the MS logo and its own title, with the correct description if displayed.
+
 ## Publish a technical article
 
 Use Git and [Pandoc](https://pandoc.org/installing.html) in addition to the preview tools. On a Mac with Homebrew, run `brew install pandoc` once if needed. Check with `pandoc --version` (tested with 3.9). Local image sizing uses macOS’s built-in `sips`.
