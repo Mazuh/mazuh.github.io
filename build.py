@@ -73,7 +73,7 @@ def render(markdown, folder):
     return re.sub(rf'<img src="{prefix}([^"/]+)"( alt="[^"]*")? />', image, html).rstrip()
 
 
-def build():
+def render_pages():
     if not shutil.which("pandoc"):
         raise SystemExit("Install Pandoc first (see README.md).")
     article = Path("templates/article.html").read_text(encoding="utf-8")
@@ -114,10 +114,10 @@ def build():
         raise SystemExit("No articles found in articles/.")
     entries.sort(key=lambda item: item[0], reverse=True)
     pages[DOCS / "articles/index.html"] = archive.format(entries="\n".join(e for _, e in entries))
-    for target, html in pages.items():
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(html, encoding="utf-8")
+    return pages
 
 
 if __name__ == "__main__":
-    build()
+    for target, html in render_pages().items():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(html, encoding="utf-8")

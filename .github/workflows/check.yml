@@ -1,0 +1,22 @@
+name: Check site
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Pandoc 3.9
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL https://github.com/jgm/pandoc/releases/download/3.9/pandoc-3.9-arm64-macOS.zip -o pandoc.zip
+          echo "7d56ac6fe6fad0a7407bcd776aa142f61ca41838f286165f79d0584fa57b24d1  pandoc.zip" | shasum -a 256 -c -
+          unzip -q pandoc.zip
+          echo "$PWD/pandoc-3.9-arm64/bin" >> "$GITHUB_PATH"
+      - run: make check

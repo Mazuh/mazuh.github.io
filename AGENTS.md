@@ -30,10 +30,17 @@ Marcell owns product direction, personal content, creative decisions and final a
 
 Use specialized subagents for substantial independent exploration, research, design, editorial work, implementation, review or testing when useful. Request concise, actionable findings. Keep trivial work local and never assign concurrent edits to the same files.
 
+Marcell often dictates requests. When a phrase has more than one plausible meaning that would change the work, ask a short question or offer a clarification form.
+
 1. Read this file and [ROADMAP.md](ROADMAP.md). Inspect the implementation and working tree. Preserve unrelated changes and never overwrite Marcell's work.
 2. Identify the current milestone and open tasks. Reconcile them with Marcell's request and preferences. Work on one milestone at a time.
 3. Make the smallest cohesive change. Verify affected behavior and layouts, including the preview workflow where relevant.
 4. Update the roadmap, explain what changed and what to review, and report any verification gaps. Allow repeated iPad feedback and adjustments. Wait for Marcell's approval before advancing.
+
+At the end of every task:
+
+- Consider whether a simple check in `make check` would prevent a recurring mistake. Keep CI boring. Add a check only when its value justifies maintaining it.
+- Make sure the iPad preview is running on trusted Wi-Fi. Reuse the existing server or start `make ipad`, verify the current network URL and include a clickable preview link in the final reply. Leave the server running. Finish the task without waiting for Marcell to test it.
 
 ## Progress and Git
 

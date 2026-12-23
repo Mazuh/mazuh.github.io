@@ -1,4 +1,4 @@
-.PHONY: serve ipad build
+.PHONY: serve ipad build check
 
 serve:
 	@python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
@@ -18,3 +18,6 @@ ipad:
 
 build:
 	@python3 build.py
+
+check:
+	@python3 -B check.py

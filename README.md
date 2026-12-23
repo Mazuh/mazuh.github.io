@@ -59,12 +59,21 @@ Open `/articles/` at the printed address in Safari. Follow the newest link to `/
 
 Both preview commands serve the existing files in `docs/`. After editing Markdown or a template in `templates/`, run `make build` in another terminal and reload. Stop the preview with Ctrl+C.
 
+### Check the site
+
+Run `make check` from the repository root with the same tools as `make build`. GitHub Actions runs it on macOS with Pandoc 3.9 on every push and pull request. Use that version locally if another release produces different HTML.
+
+The check renders articles and the archive in memory and compares them with the files in `docs/`. If a page is stale, run `make build`, review the diff and run `make check` again. If a source was renamed or removed, review the old published page before deciding what to keep at its URL.
+
+It also checks basic HTML structure, IDs, language, image alternatives, local links and fragments, icons and sharing metadata. It leaves files untouched and skips external requests. Continue to review the layout, keyboard navigation and wording in a browser.
+
 ### Publish
 
 Rebuild and review the changes. Commit the source, generated page (including any images) and archive together. Adjust the paths and message to match your article.
 
 ```sh
 make build
+make check
 git status --short
 git add -- articles/2026-12-23-checking-a-diff.md docs/2026/12/23/checking-a-diff/ docs/articles/index.html
 git diff --cached
