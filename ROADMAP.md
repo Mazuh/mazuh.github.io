@@ -2,12 +2,12 @@
 
 Build a personal home for Marcell (Mazuh) where visitors can discover his independent software, technical articles and interests beyond engineering.
 
-**Current position** — 02. About me is in progress. Marcell approved the introduction and profile links. The preferred contact method is still open.
+**Current position** — 02. About me is complete and approved. Marcell will configure email forwarding for `info@mazuh.com`. Next up is 03. My projects, awaiting Marcell’s instruction to begin.
 
 Deliverable checkboxes track finished work. Milestone checkboxes also require acceptance and Marcell's approval. Follow [AGENTS.md](AGENTS.md) for each iteration.
 
 - [x] 01. Hello World
-- [ ] 02. About me
+- [x] 02. About me
 - [ ] 03. My projects
 - [ ] 04. Beyond software
 - [ ] 05. Technical writing
@@ -35,7 +35,7 @@ Give visitors a brief, personal introduction in Marcell's own voice.
 - [x] Introduce Marcell and his preferred nickname, Mazuh.
 - [x] Describe what he does in a few authentic lines. Consult him on personal wording as needed.
 - [x] Include relevant social and professional links.
-- [ ] Confirm a contact method with Marcell and add it to the homepage.
+- [x] Confirm a contact method with Marcell and add it to the homepage.
 
 **Acceptance** — Visitors can quickly tell who Mazuh is, what he does and how to reach him. Marcell recognizes his voice in the copy, and visitors can follow LinkedIn for the full résumé.
 
