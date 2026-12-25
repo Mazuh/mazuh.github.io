@@ -4,6 +4,8 @@ lang: pt-BR
 description: "Dá para criar instâncias com estado e métodos em Elixir? Um experimento com Agents mostra o que acontece nos processos da BEAM por trás de cada objeto."
 ---
 
+![Ilustração de uma bruxa de cabelos lilases despejando uma poção roxa brilhante em uma xícara.](../docs/2026/02/18/orientacao-a-objetos-na-linguagem-elixir/cover.jpg)
+
 A linguagem Elixir é projetada baseada no **Paradigma Funcional** e em princípios de **imutabilidade**. Se você vem de outra linguagem, percebe a diferença gritante, não há sequer imperativos tradicionais como `for`, `while`, `class` ou `return`. Hoje pretendo subverter isso e **criar um código Elixir com instâncias, encapsulamento e métodos**, que deixaria qualquer programador(a) de Java orgulhoso(a).
 
 ## Não façam isso em casa… 💀

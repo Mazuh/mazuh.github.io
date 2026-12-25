@@ -15,12 +15,12 @@
   <meta property="og:url" content="https://mazuh.com/2026/02/18/orientacao-a-objetos-na-linguagem-elixir/">
   <meta property="og:title" content="Orientação a Objetos na linguagem Elixir?!">
   <meta property="og:description" content="Dá para criar instâncias com estado e métodos em Elixir? Um experimento com Agents mostra o que acontece nos processos da BEAM por trás de cada objeto.">
-  <meta property="og:image" content="https://mazuh.com/mazuh.jpg">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="Letras M e S sobrepostas dentro de um círculo segmentado">
-  <meta name="twitter:card" content="summary">
-  <meta name="author" content="Marcell (Mazuh)">
+  <meta property="og:image" content="https://mazuh.com/2026/02/18/orientacao-a-objetos-na-linguagem-elixir/cover.jpg">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="933">
+  <meta property="og:image:alt" content="Ilustração de uma bruxa de cabelos lilases despejando uma poção roxa brilhante em uma xícara.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Marcell G. C. da Silva (Mazuh)">
   <meta property="article:published_time" content="2026-02-18">
   <link rel="stylesheet" href="../../../../style.css">
 </head>
@@ -33,8 +33,10 @@
     <article>
       <header>
         <h1>Orientação a Objetos na linguagem Elixir?!</h1>
+        <p class="author">Por Marcell G. C. da Silva (Mazuh)</p>
         <p class="byline"><time datetime="2026-02-18">18 de fevereiro de 2026</time> · Português</p>
       </header>
+<p><img src="cover.jpg" alt="Ilustração de uma bruxa de cabelos lilases despejando uma poção roxa brilhante em uma xícara." width="1400" height="933" loading="eager" draggable="false"></p>
 <p>A linguagem Elixir é projetada baseada no <strong>Paradigma Funcional</strong> e em princípios de <strong>imutabilidade</strong>. Se você vem de outra linguagem, percebe a diferença gritante, não há sequer imperativos tradicionais como <code>for</code>, <code>while</code>, <code>class</code> ou <code>return</code>. Hoje pretendo subverter isso e <strong>criar um código Elixir com instâncias, encapsulamento e métodos</strong>, que deixaria qualquer programador(a) de Java orgulhoso(a).</p>
 <h2 id="não-façam-isso-em-casa">Não façam isso em casa… 💀</h2>
 <p><img src="figure-1.png" alt="Person.new(&quot;marcell&quot;) cria uma pessoa. Depois de person.set_name.(&quot;amanda&quot;), a saudação muda de “hello i am marcell” para “hello i am amanda”." width="708" height="306" loading="lazy"></p>

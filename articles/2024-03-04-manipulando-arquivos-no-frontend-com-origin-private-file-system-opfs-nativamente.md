@@ -4,6 +4,8 @@ lang: pt-BR
 description: "Como criar pastas, gravar arquivos e listar o conteúdo de um diretório no navegador com a OPFS. O que muda em relação ao LocalStorage e ao IndexedDB?"
 ---
 
+![Ilustração de uma pessoa trabalhando em computadores numa sala futurista iluminada por luzes roxas.](../docs/2024/03/04/manipulando-arquivos-no-frontend-com-origin-private-file-system-opfs-nativamente/cover.jpg)
+
 ## O que é a OPFS? Por que existe?
 
 A OPFS é um conjunto de funções **nativas do navegador** para manipular arquivos. A melhor tradução livre seria “sistema de arquivos privados por origem”. Dissecaremos isso por um momento. Por **sistema de arquivos**, imagine a comum analogia de criar pastas, ler arquivos, coisas assim. E com **privados por origem**, entenda que cada domínio possui seu próprio sistema de arquivos.

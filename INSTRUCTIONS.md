@@ -33,7 +33,7 @@ Both commands use port 8000, so stop one preview before starting the other. For 
 
 - [ ] Once forwarding is set up, send a test from a different account to `info@mazuh.com`. Confirm it reaches the intended inbox.
 - [ ] After deployment, open [mazuh.com](https://mazuh.com/) and [the archive](https://mazuh.com/articles/). Confirm the new homepage, favicon and dated article links work.
-- [ ] Paste the [homepage](https://mazuh.com/) and [Problema da mochila](https://mazuh.com/2024/06/18/problema-da-mochila-algoritmo-para-empacotar-itens-com-maior-valor-sem-exceder-o-peso/) URLs into separate message drafts. Check that each preview shows the MS logo and its own title, with the correct description if displayed.
+- [ ] Paste the [homepage](https://mazuh.com/) and [Problema da mochila](https://mazuh.com/2024/06/18/problema-da-mochila-algoritmo-para-empacotar-itens-com-maior-valor-sem-exceder-o-peso/) URLs into separate message drafts. Check that the homepage preview shows Marcell's classroom photo (or the MS logo on platforms using the compact Twitter card) and the article preview shows its cover, with the correct titles and descriptions if displayed.
 
 ## Publish a technical article
 
@@ -62,6 +62,7 @@ Run `git diff --cached` to see the lines you staged.
 - Write an optional double-quoted `description` in the article’s language for search results and shared links. Without it, the build uses the first nonempty paragraph, shortened to 160 characters. Check the generated description if the article starts with a quotation or an image.
 - Name the file `YYYY-MM-DD-article-name.md` so sorting by name puts articles in chronological order. The build reads the publication date from the filename. Use lowercase letters, digits and single hyphens after the date. Keep the filename stable after publishing because it determines the URL. Renaming or deleting a source leaves the old page on disk for you to review.
 - For an optional image, put the file beside the generated page after the first build. For example, use `![Staged changes in the terminal](../docs/2026/12/23/checking-a-diff/diff.png)` and rebuild.
+- For an optional cover, save a JPEG named `cover.jpg` beside the generated page and make it the first Markdown image in the article. This filename enables the wider cover layout and uses the cover in link previews. Give it descriptive alt text in the article's language. Articles without a cover use the MS logo in previews.
 
 ### Build and preview
 

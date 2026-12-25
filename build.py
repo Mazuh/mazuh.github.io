@@ -55,8 +55,11 @@ def render(markdown, folder):
         input=markdown, encoding="utf-8",
     )
 
+    cover = None
+
     # Markdown links point from articles/ to the images beside the published page.
     def image(match):
+        nonlocal cover
         name, alt = match.groups()
         path = folder / name
         if not path.is_file():
@@ -65,12 +68,17 @@ def render(markdown, folder):
             ["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(path)], text=True
         )
         width, height = re.findall(r"pixel\w+: (\d+)", info)
-        alt = alt or ' alt=""'
-        return f'<img src="{name}"{alt} width="{width}" height="{height}" loading="lazy">'
+        alt = alt or ""
+        attributes = 'loading="lazy"'
+        if name == "cover.jpg":
+            cover = (width, height, alt)
+            attributes = 'loading="eager" draggable="false"'
+        return f'<img src="{name}" alt="{alt}" width="{width}" height="{height}" {attributes}>'
 
     html = html.replace(f'href="../{folder}/', 'href="')
     prefix = re.escape(f"../{folder}/")
-    return re.sub(rf'<img src="{prefix}([^"/]+)"( alt="[^"]*")? />', image, html).rstrip()
+    body = re.sub(rf'<img src="{prefix}([^"/]+)"(?: alt="([^"]*)")? />', image, html).rstrip()
+    return body, cover
 
 
 def render_pages():
@@ -85,19 +93,30 @@ def render_pages():
             day, slug, lang, title, description, markdown = metadata(source)
             path = day.isoformat().replace("-", "/") + "/" + slug
             folder = DOCS / path
-            body = render(markdown, folder)
+            body, cover = render(markdown, folder)
             description = description or excerpt(body)
         except (ValueError, OSError, subprocess.CalledProcessError) as error:
             raise SystemExit(f"{source}: {error}") from error
 
         pt = lang == "pt-BR"
+        image_path = "mazuh.jpg"
+        image_alt = "Letras M e S sobrepostas dentro de um círculo segmentado" if pt else "Overlapping M and S inside a segmented circle"
+        image_width = image_height = "512"
+        twitter_card = "summary"
+        if cover:
+            image_path = f"{path}/cover.jpg"
+            image_width, image_height, image_alt = cover
+            image_alt = image_alt or title
+            twitter_card = "summary_large_image"
         english = f"{day.day} {MONTHS[day.month - 1]} {day.year}"
         portuguese = f"{day.day} de {MESES[day.month - 1]} de {day.year}"
         pages[folder / "index.html"] = article.format(
             lang=lang, title=title, date=day, body=body,
             path=path, description=escape(description),
             locale="pt_BR" if pt else "en_US",
-            image_alt="Letras M e S sobrepostas dentro de um círculo segmentado" if pt else "Overlapping M and S inside a segmented circle",
+            image_path=image_path, image_width=image_width, image_height=image_height,
+            image_alt=image_alt, twitter_card=twitter_card,
+            author_prefix="Por" if pt else "By",
             display_date=portuguese if pt else english,
             language="Português" if pt else "English",
             navigation="Navegação" if pt else "Site",

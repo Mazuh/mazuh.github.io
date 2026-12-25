@@ -4,6 +4,8 @@ lang: pt-BR
 description: "O que vale a pena comentar num pull request? Cinco dicas para revisar código no GitHub, do objetivo da mudança à conclusão da revisão."
 ---
 
+![Ilustração de equipes de desenvolvimento revisando código em um escritório futurista com telas de neon.](../docs/2024/11/04/revisa-meu-pr-5-dicas-de-code-review/cover.jpg)
+
 Uma prática bem comum de times de desenvolvimento é a **revisão de código**. Compartilharei **alguns princípios** que mais me foram úteis na carreira para prover suavidade, pragmatismo e utilidade a esse momento, tornando-o até gostoso. 😀
 
 O contexto específico aqui é revisão via *Pull Requests* no GitHub em repositório de código fechado. E nada escrito aqui é regra, todos os princípios exigem que as pessoas do time leiam o momento e decidam o que fazer.

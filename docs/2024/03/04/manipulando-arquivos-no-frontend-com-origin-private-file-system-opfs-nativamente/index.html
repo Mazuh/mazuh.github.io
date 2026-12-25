@@ -15,12 +15,12 @@
   <meta property="og:url" content="https://mazuh.com/2024/03/04/manipulando-arquivos-no-frontend-com-origin-private-file-system-opfs-nativamente/">
   <meta property="og:title" content="Manipulando arquivos no frontend com Origin Private File System (OPFS) nativamente">
   <meta property="og:description" content="Como criar pastas, gravar arquivos e listar o conteúdo de um diretório no navegador com a OPFS. O que muda em relação ao LocalStorage e ao IndexedDB?">
-  <meta property="og:image" content="https://mazuh.com/mazuh.jpg">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="Letras M e S sobrepostas dentro de um círculo segmentado">
-  <meta name="twitter:card" content="summary">
-  <meta name="author" content="Marcell (Mazuh)">
+  <meta property="og:image" content="https://mazuh.com/2024/03/04/manipulando-arquivos-no-frontend-com-origin-private-file-system-opfs-nativamente/cover.jpg">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="410">
+  <meta property="og:image:alt" content="Ilustração de uma pessoa trabalhando em computadores numa sala futurista iluminada por luzes roxas.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Marcell G. C. da Silva (Mazuh)">
   <meta property="article:published_time" content="2024-03-04">
   <link rel="stylesheet" href="../../../../style.css">
 </head>
@@ -33,8 +33,10 @@
     <article>
       <header>
         <h1>Manipulando arquivos no frontend com Origin Private File System (OPFS) nativamente</h1>
+        <p class="author">Por Marcell G. C. da Silva (Mazuh)</p>
         <p class="byline"><time datetime="2024-03-04">4 de março de 2024</time> · Português</p>
       </header>
+<p><img src="cover.jpg" alt="Ilustração de uma pessoa trabalhando em computadores numa sala futurista iluminada por luzes roxas." width="1400" height="410" loading="eager" draggable="false"></p>
 <h2 id="o-que-é-a-opfs-por-que-existe">O que é a OPFS? Por que existe?</h2>
 <p>A OPFS é um conjunto de funções <strong>nativas do navegador</strong> para manipular arquivos. A melhor tradução livre seria “sistema de arquivos privados por origem”. Dissecaremos isso por um momento. Por <strong>sistema de arquivos</strong>, imagine a comum analogia de criar pastas, ler arquivos, coisas assim. E com <strong>privados por origem</strong>, entenda que cada domínio possui seu próprio sistema de arquivos.</p>
 <p>Assim, um primeiro domínio <code>foo.com.br</code> tem seus diretórios, subdiretórios e arquivos na sua OPFS. E <code>bar.com.br</code> tem os seus em um escopo diferente. Esses conteúdos não são acessíveis entre si, um site não pode ler a OPFS do outro. E vai além: o browser garante também que a <strong>OPFS não acessa os arquivos normais do usuário</strong>, ou seja, essa API não consegue ver seus downloads, fotos e documentos (relaxe).</p>

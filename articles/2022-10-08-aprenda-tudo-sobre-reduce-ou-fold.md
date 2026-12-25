@@ -4,6 +4,8 @@ lang: pt-BR
 description: "Como implementar reduce do zero e usar um acumulador para fazer o trabalho de map e filter em um só loop."
 ---
 
+![Sheldon Cooper, de camiseta verde, ao lado de um quadro branco com equações matemáticas.](../docs/2022/10/08/aprenda-tudo-sobre-reduce-ou-fold/cover.jpg)
+
 > O que é esse loop, por que existe, casos de uso, algoritmo interno e como usá-lo para unificar map e filter loops.
 
 Junto das condicionais, as **estruturas de repetição** têm um papel vital na programação. Nosso `reduce` é uma dessas — [também chamada `fold` em algumas linguagens com interfaces levemente diferentes](https://www.quora.com/Is-there-a-difference-between-fold-and-reduce-in-functional-languages). Mistificada, julgam-na difícil, complexa, mas **é apenas um paradigma diferente** de escrever repetições.

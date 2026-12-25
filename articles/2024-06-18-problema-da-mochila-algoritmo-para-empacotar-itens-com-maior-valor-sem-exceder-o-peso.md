@@ -4,6 +4,8 @@ lang: pt-BR
 description: "Quais itens cabem na mochila e somam o maior valor? Resolvo o problema em Elixir e conto como adaptei a ideia para dividir pagamentos na Cumbuca."
 ---
 
+![Ilustração de uma cumbuca metálica futurista da qual saem feixes luminosos de dados.](../docs/2024/06/18/problema-da-mochila-algoritmo-para-empacotar-itens-com-maior-valor-sem-exceder-o-peso/cover.jpg)
+
 Originalmente chamado **Knapsack Problem**, o Problema da Mochila é clássico para pessoas estudiosas da matemática e suas engenharias. Sua forma mais comum é: temos uma mochila com **capacidade máxima de peso** e vários **itens inteiros** com **pesos** e **preços** diferentes, então qual **o maior lucro podemos guardar** sem exceder o limite de peso da mochila? Especificamente é o **0/1 Knapsack Problem**, pois os itens são indivisíveis, isto é, cada item entra na mochila inteiro (1) ou é excluído (0), sem meio termo.
 
 Não é um exercício puramente teórico, possui varias aplicações práticas para otimização de recursos do mundo real. Resolveremos com a linguagem funcional **Elixir**. E, mais à frente, comentarei sobre como entreguei uma variação deste algoritmo em um aplicativo que contribuo.

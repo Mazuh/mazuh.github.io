@@ -15,12 +15,12 @@
   <meta property="og:url" content="https://mazuh.com/2024/06/18/problema-da-mochila-algoritmo-para-empacotar-itens-com-maior-valor-sem-exceder-o-peso/">
   <meta property="og:title" content="“Problema da mochila”: algoritmo para empacotar itens com maior valor sem exceder o peso">
   <meta property="og:description" content="Quais itens cabem na mochila e somam o maior valor? Resolvo o problema em Elixir e conto como adaptei a ideia para dividir pagamentos na Cumbuca.">
-  <meta property="og:image" content="https://mazuh.com/mazuh.jpg">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="Letras M e S sobrepostas dentro de um círculo segmentado">
-  <meta name="twitter:card" content="summary">
-  <meta name="author" content="Marcell (Mazuh)">
+  <meta property="og:image" content="https://mazuh.com/2024/06/18/problema-da-mochila-algoritmo-para-empacotar-itens-com-maior-valor-sem-exceder-o-peso/cover.jpg">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="476">
+  <meta property="og:image:alt" content="Ilustração de uma cumbuca metálica futurista da qual saem feixes luminosos de dados.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Marcell G. C. da Silva (Mazuh)">
   <meta property="article:published_time" content="2024-06-18">
   <link rel="stylesheet" href="../../../../style.css">
 </head>
@@ -33,8 +33,10 @@
     <article>
       <header>
         <h1>“Problema da mochila”: algoritmo para empacotar itens com maior valor sem exceder o peso</h1>
+        <p class="author">Por Marcell G. C. da Silva (Mazuh)</p>
         <p class="byline"><time datetime="2024-06-18">18 de junho de 2024</time> · Português</p>
       </header>
+<p><img src="cover.jpg" alt="Ilustração de uma cumbuca metálica futurista da qual saem feixes luminosos de dados." width="1400" height="476" loading="eager" draggable="false"></p>
 <p>Originalmente chamado <strong>Knapsack Problem</strong>, o Problema da Mochila é clássico para pessoas estudiosas da matemática e suas engenharias. Sua forma mais comum é: temos uma mochila com <strong>capacidade máxima de peso</strong> e vários <strong>itens inteiros</strong> com <strong>pesos</strong> e <strong>preços</strong> diferentes, então qual <strong>o maior lucro podemos guardar</strong> sem exceder o limite de peso da mochila? Especificamente é o <strong>0/1 Knapsack Problem</strong>, pois os itens são indivisíveis, isto é, cada item entra na mochila inteiro (1) ou é excluído (0), sem meio termo.</p>
 <p>Não é um exercício puramente teórico, possui varias aplicações práticas para otimização de recursos do mundo real. Resolveremos com a linguagem funcional <strong>Elixir</strong>. E, mais à frente, comentarei sobre como entreguei uma variação deste algoritmo em um aplicativo que contribuo.</p>
 <h2 id="a-interface-de-nossa-função-inputs-e-output">A interface de nossa função: <em>inputs</em> e <em>output</em> 🤖</h2>

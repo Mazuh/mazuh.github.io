@@ -125,14 +125,17 @@ nav a {
   width: 100%;
 }
 
+.photo img, article img[src="cover.jpg"] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 .photo img {
   display: block;
   width: 135%;
   height: auto;
   transform: translate(-5%, -8%);
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
 }
 
 .home header p {
@@ -273,6 +276,15 @@ article header {
   padding-bottom: 1rem;
 }
 
+article header .author {
+  margin: 1.25rem 0 0;
+  line-height: 1.5;
+}
+
+article header .byline {
+  margin-top: 0.5rem;
+}
+
 article h2 {
   margin-top: 2em;
 }
@@ -301,6 +313,14 @@ article img {
   max-width: 100%;
   height: auto;
   margin: 2em auto;
+}
+
+article > p:has(> img[src="cover.jpg"]) {
+  margin-inline: calc(-1 * clamp(0.5rem, (100vw - 48rem) / 2 + 1rem, 14rem));
+}
+
+article img[src="cover.jpg"] {
+  width: 100%;
 }
 
 article code {

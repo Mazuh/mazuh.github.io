@@ -71,6 +71,9 @@ class Page(HTMLParser):
         for key in ("canonical", "og:url"):
             self.require(self.meta.get(key) == canonical, f"expected {key} {canonical}")
         self.links.append(self.meta["og:image"])
+        if self.meta.get("twitter:image"):
+            self.links.append(self.meta["twitter:image"])
+            self.require(self.meta.get("twitter:image:alt"), "missing twitter:image:alt")
         article = "article" in self.tags
         self.require(self.meta.get("og:type") == ("article" if article else "website"), "wrong og:type")
         if article:
