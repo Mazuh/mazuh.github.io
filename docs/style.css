@@ -112,7 +112,27 @@ nav a {
   margin-left: 0.09em;
 }
 
-.home > p {
+.home header {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.photo {
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  width: 100%;
+}
+
+.photo img {
+  display: block;
+  width: 135%;
+  height: auto;
+  transform: translate(-5%, -8%);
+}
+
+.home header p {
   margin: 1rem 0 0;
   max-width: 39ch;
   text-wrap: pretty;
@@ -198,6 +218,14 @@ section p {
 }
 
 @media (min-width: 46rem) {
+  .home header {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .photo {
+    aspect-ratio: 4 / 3;
+  }
+
   .projects, .archive li {
     display: grid;
     grid-template-columns: 11rem minmax(0, 1fr);
