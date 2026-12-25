@@ -130,6 +130,9 @@ nav a {
   width: 135%;
   height: auto;
   transform: translate(-5%, -8%);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .home header p {
